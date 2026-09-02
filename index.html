@@ -1598,6 +1598,36 @@ function setCategory(cat){
   }
 }
 document.getElementById("catHome").onclick=()=>setCategory("home");
+
+/* ---- Navigazione indietro + gesture swipe dal bordo (mobile) ---- */
+function goBack(){
+  if(currentCategory==="home") return false;
+  if(currentCategory==="onguide"){ setCategory((typeof onGuideReturn!=="undefined" && onGuideReturn) ? onGuideReturn : "home"); }
+  else { setCategory("home"); }
+  return true;
+}
+(function(){
+  let x0=0,y0=0,t0=0,tracking=false;
+  const EDGE=28, DX=70, DYMAX=45, TMAX=700;
+  document.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1){ tracking=false; return; }
+    const t=e.touches[0];
+    tracking = t.clientX<=EDGE && currentCategory!=="home";
+    x0=t.clientX; y0=t.clientY; t0=Date.now();
+  },{passive:true});
+  document.addEventListener("touchmove",e=>{
+    if(!tracking) return;
+    const t=e.touches[0];
+    // se il gesto è più verticale che orizzontale, lascia scrollare la pagina
+    if(Math.abs(t.clientY-y0) > Math.abs(t.clientX-x0) && Math.abs(t.clientY-y0) > 12){ tracking=false; }
+  },{passive:true});
+  document.addEventListener("touchend",e=>{
+    if(!tracking) return; tracking=false;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-x0, dy=t.clientY-y0, dt=Date.now()-t0;
+    if(dx>DX && Math.abs(dy)<DYMAX && dt<TMAX) goBack();
+  },{passive:true});
+})();
 document.getElementById("homeOnGuideCard").onclick=()=>openOnGuide("home");
 document.getElementById("homeGuideCard").onclick=()=>setCategory("guide");
 document.getElementById("homeUpperCard").onclick=()=>setCategory("upper");
