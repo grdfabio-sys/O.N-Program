@@ -444,6 +444,31 @@ tr:last-child td{border-bottom:none;}
 .pr-note{border-left:3px solid var(--rust);}
 /* backup */
 .backup-row{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;}
+/* ---- Home layout: Calendario + due colonne (Guida | Programmi) ---- */
+.cal-block{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer;transition:border-color .15s ease, transform .15s ease;}
+.cal-block:hover{border-color:var(--steel);transform:translateY(-2px);}
+.cal-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.cal-block-head .cbh-title{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+.cal-block-head .cbh-cta{font-size:17px;}
+.cal-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cal-tile{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;}
+.cal-tile .ct-num{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:var(--chalk);line-height:1;}
+.cal-tile .ct-lab{font-size:11px;color:var(--chalk-dim);margin-top:5px;}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;}
+.home-col{display:flex;flex-direction:column;min-width:0;}
+.home-col-head{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:2px 2px 8px;}
+.home-col.guida .home-col-head{color:var(--steel);}
+.home-col.prog .home-col-head{color:var(--brass);}
+.home-col-cards{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between;}
+.home-grid .home-card{padding:13px 12px;margin-bottom:0;}
+.home-grid .home-card .home-card-kicker{font-size:9px;letter-spacing:.08em;margin-bottom:6px;line-height:1.3;}
+.home-grid .home-card h2{font-size:16px;line-height:1.15;margin-bottom:6px;}
+.home-grid .home-card p{display:none;}
+.home-grid .home-card .card-prog{margin-top:8px;margin-bottom:9px;}
+.home-grid .home-card-cta{font-size:11px;}
+.ref-card .home-card-cta{color:var(--steel);}
+.ref-card:hover{border-color:var(--steel);}
+.guide-sheet-head{font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:.03em;color:var(--chalk);margin:2px 2px 12px;}
 .backup-btn{flex:1;min-width:96px;padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,color .15s;}
 .backup-btn:hover{border-color:var(--brass-dim);color:var(--chalk);}
 .backup-btn.danger:hover{border-color:var(--rust);color:var(--rust);}
@@ -466,6 +491,7 @@ tr:last-child td{border-bottom:none;}
 .data-table th{background:var(--panel-alt);color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:8px 10px;white-space:nowrap;}
 .data-table td{padding:7px 10px;border-top:1px solid var(--line);color:var(--chalk);white-space:nowrap;font-size:12.5px;}
 .data-table td:first-child{color:var(--brass);font-family:'IBM Plex Mono',monospace;}
+.reps-table .data-table td:first-child{color:var(--chalk);font-family:inherit;}
 .scale-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;}
 .scale-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;}
 .scale-head h3{margin:0;font-size:16px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;}
@@ -506,46 +532,70 @@ tr:last-child td{border-bottom:none;}
 
 <div id="homeCategory">
   <div class="content">
-    <div class="home-top-row">
-      <div id="homeResume"></div>
-      <div class="cal-open" id="homeCalBtn"><div><div class="rk">Diario</div><div class="rt">Calendario allenamenti</div></div><div class="rcta">📅</div></div>
+    <div id="homeResume"></div>
+    <div class="cal-block" id="homeCalBlock">
+      <div class="cal-block-head"><span class="cbh-title">Calendario</span><span class="cbh-cta">📅</span></div>
+      <div class="cal-tiles" id="homeCalTiles"></div>
     </div>
-    <div id="homeStats"></div>
-    <div class="home-section reference"><span class="hs-title">Riferimento rapido</span><span class="hs-count">Metodo &amp; scaling</span><div class="line"></div></div>
-    <div class="home-card" id="homeOnGuideCard">
-      <div class="home-card-kicker">Metodo · Ornella Nicolosi</div>
-      <h2>Guida al metodo O.N.</h2>
-      <p>Il metodo comune a Upper e Lower Body: come trovare i carichi (RM), il warm-up in salita, la progressione sui 3 cicli, recupero e cool-down, la settimana di scarico e la settimana di PR.</p>
-      <div class="home-card-cta">Apri la guida →</div>
+
+    <div class="home-grid">
+      <div class="home-col guida">
+        <div class="home-col-head">Guida</div>
+        <div class="home-col-cards">
+          <div class="home-card" id="homeOnGuideCard">
+          <div class="home-card-kicker">Metodo · Ornella Nicolosi</div>
+          <h2>Guida al metodo O.N.</h2>
+          <p>Il metodo comune a Upper e Lower Body: come trovare i carichi (RM), il warm-up in salita, la progressione sui 3 cicli, recupero e cool-down, la settimana di scarico e la settimana di PR.</p>
+          <div class="home-card-cta">Apri la guida →</div>
+        </div>
+          <div class="home-card ref-card" id="homeScalingCard">
+          <div class="home-card-kicker">Mayhem Athlete</div>
+          <h2>Scaling &amp; Sostituzioni</h2>
+          <p>Come scalare e con cosa sostituire un movimento troppo difficile o senza attrezzo, più le conversioni cardio per distanza e calorie.</p>
+          <div class="home-card-cta">Apri →</div>
+        </div>
+          <div class="home-card ref-card" id="homeRpeCard">
+          <div class="home-card-kicker">Mayhem Athlete</div>
+          <h2>Guide RPE</h2>
+          <p>Scala dello sforzo percepito per conditioning, forza e bodybuilding.</p>
+          <div class="home-card-cta">Apri →</div>
+        </div>
+          <div class="home-card ref-card" id="homePctCard">
+          <div class="home-card-kicker">Beraldo · Pignatti</div>
+          <h2>% del Massimale</h2>
+          <p>Tabella dei carichi per ogni percentuale del massimale, con calcolatore dal tuo 1RM e ripetizioni a ritmo lento.</p>
+          <div class="home-card-cta">Apri →</div>
+        </div>
+        </div>
+      </div>
+      <div class="home-col prog">
+        <div class="home-col-head">Programmi</div>
+        <div class="home-col-cards">
+          <div class="home-card" id="homeUpperCard">
+          <div class="home-card-kicker">8 settimane · sbarra, KB, manubri, elastici</div>
+          <h2>Upper Body</h2>
+          <p>8 settimane per rinforzare la parte alta del corpo: forza, massa e la tua prima trazione. 3 sedute a settimana con riscaldamento (mobilità + attivazione), superset ed esercizi con serie, ripetizioni, recupero, note tecniche e video, più il log dei carichi per ogni seduta.</p>
+          <div class="card-prog"><div class="card-prog-bar"><span id="ubProg"></span></div><div class="card-prog-txt" id="ubProgTxt">0%</div></div>
+          <div class="home-card-cta">Apri il programma →</div>
+        </div>
+          <div class="home-card" id="homeLowerCard">
+          <div class="home-card-kicker">3 mesi · 3 cicli · sbarra, KB, manubri, elastici</div>
+          <h2>Lower Body · Glutei &amp; Gambe</h2>
+          <p>12 settimane su 3 cicli per costruire forza e massa su glutei, quadricipiti e femorali. 3 sedute a settimana con riscaldamento (mobilità + attivazione), esercizi con serie, ripetizioni, recupero e note tecniche, più il log dei carichi. I carichi salgono di ciclo in ciclo (10RM → 8RM → 7RM), con settimana di scarico e settimana di PR finale.</p>
+          <div class="card-prog"><div class="card-prog-bar"><span id="lbProg"></span></div><div class="card-prog-txt" id="lbProgTxt">0%</div></div>
+          <div class="home-card-cta">Apri il programma →</div>
+        </div>
+          <div class="home-card" id="homeCoreAbdosCard">
+          <div class="home-card-kicker">5 settimane · ~15 min · sbarra, KB, DBall, elastici</div>
+          <h2>Core Abdos</h2>
+          <p>5 settimane per rinforzare il centro del corpo, 3 sedute a settimana da circa 15 minuti: addome a terra, addome alla sbarra e portati/carichi. Formati vari (rounds, EMOM, tabata, complex) con 3 livelli — avanzato, intermedio, novizio — e un video per ogni esercizio.</p>
+          <div class="card-prog"><div class="card-prog-bar"><span id="cbProg"></span></div><div class="card-prog-txt" id="cbProgTxt">0%</div></div>
+          <div class="home-card-cta">Apri il programma →</div>
+        </div>
+        </div>
+      </div>
     </div>
-    <div class="home-card" id="homeGuideCard">
-      <div class="home-card-kicker">Mayhem Athlete</div>
-      <h2>Guide &amp; Riferimento</h2>
-      <p>Scaling e sostituzioni dei movimenti quando un esercizio è troppo difficile o manca l'attrezzo, più le conversioni cardio (distanza e calorie) e le guide RPE per conditioning, forza e bodybuilding.</p>
-      <div class="home-card-cta">Apri le guide →</div>
-    </div>
-    <div class="home-section programs"><span class="hs-title">Programmi completi</span><span class="hs-count">3 · O.N. Program</span><div class="line"></div></div>
-    <div class="home-card" id="homeUpperCard">
-      <div class="home-card-kicker">8 settimane · sbarra, KB, manubri, elastici</div>
-      <h2>Upper Body</h2>
-      <p>8 settimane per rinforzare la parte alta del corpo: forza, massa e la tua prima trazione. 3 sedute a settimana con riscaldamento (mobilità + attivazione), superset ed esercizi con serie, ripetizioni, recupero, note tecniche e video, più il log dei carichi per ogni seduta.</p>
-      <div class="card-prog"><div class="card-prog-bar"><span id="ubProg"></span></div><div class="card-prog-txt" id="ubProgTxt">0%</div></div>
-      <div class="home-card-cta">Apri il programma →</div>
-    </div>
-    <div class="home-card" id="homeLowerCard">
-      <div class="home-card-kicker">3 mesi · 3 cicli · sbarra, KB, manubri, elastici</div>
-      <h2>Lower Body · Glutei &amp; Gambe</h2>
-      <p>12 settimane su 3 cicli per costruire forza e massa su glutei, quadricipiti e femorali. 3 sedute a settimana con riscaldamento (mobilità + attivazione), esercizi con serie, ripetizioni, recupero e note tecniche, più il log dei carichi. I carichi salgono di ciclo in ciclo (10RM → 8RM → 7RM), con settimana di scarico e settimana di PR finale.</p>
-      <div class="card-prog"><div class="card-prog-bar"><span id="lbProg"></span></div><div class="card-prog-txt" id="lbProgTxt">0%</div></div>
-      <div class="home-card-cta">Apri il programma →</div>
-    </div>
-    <div class="home-card" id="homeCoreAbdosCard">
-      <div class="home-card-kicker">5 settimane · ~15 min · sbarra, KB, DBall, elastici</div>
-      <h2>Core Abdos</h2>
-      <p>5 settimane per rinforzare il centro del corpo, 3 sedute a settimana da circa 15 minuti: addome a terra, addome alla sbarra e portati/carichi. Formati vari (rounds, EMOM, tabata, complex) con 3 livelli — avanzato, intermedio, novizio — e un video per ogni esercizio.</p>
-      <div class="card-prog"><div class="card-prog-bar"><span id="cbProg"></span></div><div class="card-prog-txt" id="cbProgTxt">0%</div></div>
-      <div class="home-card-cta">Apri il programma →</div>
-    </div>
+
     <div class="backup-row">
       <button id="backupExport" class="backup-btn">↓ Esporta dati</button>
       <button id="backupImport" class="backup-btn">↑ Importa</button>
@@ -1629,7 +1679,10 @@ function goBack(){
   },{passive:true});
 })();
 document.getElementById("homeOnGuideCard").onclick=()=>openOnGuide("home");
-document.getElementById("homeGuideCard").onclick=()=>setCategory("guide");
+function openGuide(view){ if(typeof guideView!=="undefined") guideView=view; setCategory("guide"); }
+document.getElementById("homeScalingCard").onclick=()=>openGuide("scaling");
+document.getElementById("homeRpeCard").onclick=()=>openGuide("rpe");
+document.getElementById("homePctCard").onclick=()=>openGuide("pct");
 document.getElementById("homeUpperCard").onclick=()=>setCategory("upper");
 document.getElementById("homeLowerCard").onclick=()=>setCategory("lower");
 document.getElementById("homeCoreAbdosCard").onclick=()=>setCategory("coreabs");
@@ -2069,22 +2122,16 @@ function renderPctTab(){
   for(let m=5;m<=270;m+=5){ rows.push([""+m].concat(pctCols.map(p=>pctFmt(m*p/100)))); }
   let h=`<div class="lib-card"><div class="source-tag">Fonte: S. Beraldo & E. Pignatti — Fed. Pesistica (manuali federali)</div><p style="font-size:13px;line-height:1.6;color:var(--chalk-dim);margin:0;">Per ogni massimale (1RM) trovi il carico corrispondente a ciascuna percentuale (calcolato come <b>massimale × percentuale</b> — arrotonda al peso caricabile più vicino). In fondo, le ripetizioni massime indicative a ritmo lento e controllato per ogni percentuale.</p></div>`;
   h+=`<div style="background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;"><label style="display:block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);margin-bottom:6px;">Calcola dal tuo massimale (kg)</label><input id="pctCalcInput" type="number" inputmode="decimal" min="1" step="0.5" placeholder="es. 100" oninput="pctCalc()" style="width:130px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--chalk);font-family:'IBM Plex Mono',monospace;font-size:14px;"><div id="pctCalcOut" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div></div>`;
+  h+=`<div class="section-label"><span>Ripetizioni max a ritmo lento</span><div class="line"></div></div><div class="reps-table">`+dataTable(pctCols.map(p=>p+"%"), [pctCols.map(p=>pctReps[p])])+`</div>`;
   h+=`<div class="section-label"><span>Percentuali del massimale</span><div class="line"></div></div>`+dataTable(head, rows);
-  h+=`<div class="section-label"><span>Ripetizioni max a ritmo lento</span><div class="line"></div></div>`+dataTable(pctCols.map(p=>p+"%"), [pctCols.map(p=>pctReps[p])]);
   return h;
 }
 function renderGuideDetail(){
   const wrap=document.getElementById("guideContent"); if(!wrap) return;
-  let h=`<div class="inner-tabs">
-    <button data-guide-view="scaling" class="${guideView==="scaling"?"active":""}">Scaling & sostituzioni</button>
-    <button data-guide-view="rpe" class="${guideView==="rpe"?"active":""}">Guide RPE</button>
-    <button data-guide-view="pct" class="${guideView==="pct"?"active":""}">% del massimale</button>
-  </div>`;
+  const titles={scaling:"Scaling & Sostituzioni", rpe:"Guide RPE", pct:"% del Massimale"};
+  let h=`<div class="guide-sheet-head">${titles[guideView]||"Guide & Riferimento"}</div>`;
   h += guideView==="rpe" ? renderRpeTab() : guideView==="pct" ? renderPctTab() : renderScalingTab();
   wrap.innerHTML=h;
-  wrap.querySelectorAll("[data-guide-view]").forEach(b=>{
-    b.addEventListener("click", ()=>{ guideView=b.getAttribute("data-guide-view"); renderGuideDetail(); window.scrollTo(0,0); });
-  });
 }
 function renderScalingTab(){
   let h=`<div class="lib-card"><div class="source-tag">Fonte: Mayhem Athlete — Scaling & Movement Substitutions</div>`;
@@ -3278,20 +3325,15 @@ function programPct(prefix, total){
   return total? Math.min(100, Math.round(n/total*100)) : 0;
 }
 function renderHomeStats(){
-  const el=document.getElementById("homeStats"); if(!el) return;
   const n=weekActivityCount(); const streak=currentStreak();
-  const anyDone=Object.values(store.data.done||{}).some(v=>v);
-  let html=`<div class="stats-card">
-    <div class="stat"><div class="stat-num">${n}</div><div class="stat-lab">questa settimana</div></div>
-    <div class="stat-div"></div>
-    <div class="stat"><div class="stat-num">${streak}${streak>0?" 🔥":""}</div><div class="stat-lab">${streak===1?"giorno di fila":"giorni di fila"}</div></div>
-  </div>`;
-  if(!anyDone) html+=`<div class="stats-hint">Completa la tua prima seduta per iniziare a riempire il diario 💪</div>`;
-  el.innerHTML=html;
+  const tiles=document.getElementById("homeCalTiles");
+  if(tiles){ tiles.innerHTML=`
+    <div class="cal-tile"><div class="ct-num">${n}</div><div class="ct-lab">questa settimana</div></div>
+    <div class="cal-tile"><div class="ct-num">${streak}${streak>0?" 🔥":""}</div><div class="ct-lab">${streak===1?"giorno di fila":"giorni di fila"}</div></div>`; }
   // program progress bars on cards
   const ubPct=programPct("ub|", 24);
   const lbPct=programPct("lb|", 36);
-  const stdTotal=Object.keys(workouts).length; // 48
+  const stdTotal=Object.keys(workouts).length;
   const stdPct=programPct("std|w", stdTotal);
   const set=(id,pct)=>{ const b=document.getElementById(id); if(b) b.style.width=pct+"%"; const t=document.getElementById(id+"Txt"); if(t) t.textContent=pct+"%"; };
   const cbPct=programPct("cb|", 15);
@@ -3407,7 +3449,7 @@ initCal();
 document.getElementById("calPrev").onclick=()=>calShift(-1);
 document.getElementById("calNext").onclick=()=>calShift(1);
 document.getElementById("calToday").onclick=()=>calGoToday();
-document.getElementById("homeCalBtn").onclick=()=>setCategory("calendar");
+document.getElementById("homeCalBlock").onclick=()=>setCategory("calendar");
 document.getElementById("backupExport").onclick=()=>downloadBackup();
 document.getElementById("backupImport").onclick=()=>document.getElementById("backupFile").click();
 document.getElementById("backupFile").onchange=(e)=>{ if(e.target.files&&e.target.files[0]){ importBackup(e.target.files[0]); e.target.value=""; } };
