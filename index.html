@@ -13,75 +13,85 @@
   --panel-alt:#24262C;
   --line:#33353B;
   --chalk:#ECE8DF;
-  --chalk-dim:#9C9C98;
+  --chalk-dim:#A9A9A4;
   --brass:#C9A24B;
   --brass-dim:#786332;
-  --steel:#5D8CA6;
+  --steel:#7DB0CC;
   --steel-dim:#38505C;
-  --rust:#B06A4C;
+  --rust:#D88A68;
   --rust-dim:#5C3D2E;
-  --moss:#7C9A5B;
+  --moss:#94B470;
   --moss-dim:#465634;
   --plum:#B98BC9;
   --plum-dim:#5A4466;
-  --radius:10px;
+  --radius:12px;
+  /* colore del programma attivo: ogni sezione lo ridefinisce */
+  --accent:var(--brass);
+  --accent-dim:var(--brass-dim);
+  --on-accent:#1a1508;
 }
+#upperCategory{--accent:var(--rust);--accent-dim:var(--rust-dim);--on-accent:#241209;}
+#lowerCategory,#onguideCategory{--accent:var(--moss);--accent-dim:var(--moss-dim);--on-accent:#12180a;}
+#coreAbdosCategory{--accent:var(--plum);--accent-dim:var(--plum-dim);--on-accent:#1a121e;}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--chalk);font-family:'Inter',sans-serif;}
-body{padding-bottom:60px;}
+body{padding-bottom:60px;-webkit-text-size-adjust:100%;}
+button,select,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.02em;}
 .mono{font-family:'IBM Plex Mono',monospace;}
 
 /* ---- App bar ---- */
-.appbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#15161A 80%,rgba(21,22,26,0));padding:18px 16px 10px;}
-.appbar-title{display:flex;align-items:baseline;gap:10px;}
-.appbar-title h1{font-size:22px;margin:0;color:var(--chalk);font-weight:700;}
-.appbar-title span{color:var(--brass);font-size:12px;letter-spacing:0.15em;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;}
-.appbar-sub{color:var(--chalk-dim);font-size:12.5px;margin-top:4px;}
+.appbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);}
+.appbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;min-height:64px;display:flex;align-items:center;gap:12px;}
+.appbar-text{flex:1;min-width:0;}
+.appbar-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.appbar-title h1{font-size:21px;line-height:1.25;margin:0;color:var(--chalk);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.appbar-title span{color:var(--chalk-dim);font-size:12px;white-space:nowrap;}
+.appbar-sub{color:var(--chalk-dim);font-size:13px;line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* plate stack week progress */
-.plates{display:flex;gap:5px;padding:14px 16px 4px;}
-.plate{flex:1;height:14px;border-radius:4px;background:var(--panel-alt);border:1px solid var(--line);position:relative;cursor:pointer;transition:transform .15s ease;}
-.plate:hover{transform:translateY(-2px);}
-.plate.active{border-color:var(--brass);box-shadow:0 0 0 1px rgba(201,162,75,.55);}
-.plate-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--brass);opacity:.5;}
-.plate.full .plate-fill{opacity:.9;}
-.plate::after{content:attr(data-w);position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;}
-.plate.active::after{color:var(--brass);}
+.plates{display:flex;gap:5px;padding:10px 16px 0;max-width:760px;margin:0 auto;}
+.plate{flex:1;min-width:0;padding:8px 0 10px;border:0;background:none;color:var(--chalk-dim);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1;text-align:center;}
+.plate-bar{display:block;height:8px;margin-top:7px;border-radius:4px;background:var(--line);overflow:hidden;}
+.plate-fill{display:block;height:100%;width:0;background:var(--accent);}
+.plate:hover{color:var(--chalk);}
+.plate.active{color:var(--accent);font-weight:600;}
+.plate.active .plate-bar{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent);}
 
 /* ---- tabs ---- */
-.tabbar{display:flex;gap:8px;padding:16px 16px 6px;position:sticky;top:0;background:var(--bg);z-index:15;}
+.tabbar{display:flex;gap:8px;padding:16px 16px 6px;position:sticky;top:64px;background:var(--bg);z-index:15;}
 .tabbar button{flex:1;padding:13px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;}
 .tabbar button.active{background:var(--brass);color:#1a1508;border-color:var(--brass);}
 
-.subtabbar{display:flex;gap:8px;padding:16px 16px 10px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:15;}
+.subtabbar{display:flex;gap:8px;padding:16px 16px 10px;flex-wrap:wrap;position:sticky;top:64px;background:var(--bg);z-index:15;}
 .subtabbar button{flex:1;min-width:130px;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-size:14px;font-weight:600;font-family:'Oswald',sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;}
 .subtabbar button.active{background:var(--steel);color:#0c1b22;border-color:var(--steel);}
 .subtabbar button.subtab-back{flex:0 0 auto;padding:13px 14px;background:transparent;color:var(--chalk-dim);border-color:var(--line);}
 
 /* ---- day chip nav ---- */
 .week-block{padding:0 16px 4px;}
-.week-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--chalk-dim);letter-spacing:.1em;margin:14px 0 6px;text-transform:uppercase;}
+.week-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--chalk-dim);letter-spacing:.05em;margin:14px 0 6px;text-transform:uppercase;}
 .chip-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;}
-.chip{flex:0 0 auto;min-width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);cursor:pointer;position:relative;}
-.chip small{font-size:8px;font-weight:500;letter-spacing:.05em;margin-top:1px;opacity:.85;}
-.chip.strength{border-color:var(--brass-dim);}
-.chip.emom{border-color:var(--steel-dim);}
-.chip.rest,.chip.test{border-color:var(--rust-dim);min-width:64px;}
-.chip.selected.strength{background:var(--brass);color:#1a1508;border-color:var(--brass);}
-.chip.selected.emom{background:var(--steel);color:#0c1b22;border-color:var(--steel);}
-.chip.selected.rest,.chip.selected.test{background:var(--rust);color:#241209;border-color:var(--rust);}
+.chip{min-width:44px;min-height:48px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--chalk);cursor:pointer;transition:background .15s,border-color .15s;}
+.chip small{font-size:11px;font-weight:500;color:var(--chalk-dim);}
+.chip:hover{border-color:var(--accent);}
+.chip .chk{color:var(--accent);margin-left:5px;}
+.chip.selected{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+.chip.selected small,.chip.selected .chk{color:inherit;}
 
-/* upper body: week dropdown + session chips */
-.upper-nav{display:flex;align-items:center;gap:10px;padding:14px 16px 4px;flex-wrap:wrap;}
+/* selettore settimana + sedute */
+.upper-nav{display:flex;align-items:stretch;gap:8px;padding:6px 16px 0;max-width:760px;margin:0 auto;}
 .upper-week-select{position:relative;flex:0 0 auto;}
-.upper-week-select select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background:var(--panel);color:var(--chalk);border:1px solid var(--brass-dim);border-radius:10px;font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:12px 36px 12px 14px;cursor:pointer;min-width:170px;line-height:1;}
-.upper-week-select select:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 1px rgba(201,162,75,.35);}
+.upper-week-select select{appearance:none;-webkit-appearance:none;width:100%;height:100%;min-height:48px;background:var(--panel);color:var(--chalk);border:1px solid var(--line);border-radius:10px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:0 38px 0 14px;cursor:pointer;}
+.upper-week-select select:hover{border-color:var(--accent);}
 .upper-week-select select option{background:var(--panel);color:var(--chalk);text-transform:none;}
-.upper-week-select .chev{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--brass);display:flex;}
+.upper-week-select .chev{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--accent);display:flex;}
 .upper-week-select .chev svg{width:16px;height:16px;display:block;}
-.upper-sess-chips{display:flex;gap:6px;flex:1 1 auto;flex-wrap:wrap;}
-.upper-sess-chips .chip{appearance:none;-webkit-appearance:none;padding:0 14px;font-family:'IBM Plex Mono',monospace;line-height:1;}
+.upper-sess-chips{display:flex;gap:6px;flex:1 1 auto;min-width:0;}
+.upper-sess-chips .chip{appearance:none;-webkit-appearance:none;flex:1 1 0;min-width:0;padding:6px 4px;font-family:'Inter',sans-serif;line-height:1.1;}
+.std-day-chips{flex-wrap:wrap;}
+.std-day-chips .chip{flex:1 0 56px;}
 .inner-tabs{display:flex;gap:8px;margin-bottom:14px;}
 .inner-tabs button{flex:1;padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;}
 .inner-tabs button.active{background:var(--steel);color:#0c1b22;border-color:var(--steel);}
@@ -91,37 +101,38 @@ h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;lette
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;}
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;}
 .card-head h2{font-size:20px;margin:0;color:var(--chalk);}
-.badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase;}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase;}
 .badge.strength{background:rgba(201,162,75,.15);color:var(--brass);}
 .badge.emom{background:rgba(93,140,166,.15);color:var(--steel);}
 .badge.rest{background:rgba(176,106,76,.15);color:var(--rust);}
 .badge.test{background:rgba(176,106,76,.2);color:var(--rust);}
 .meta-row{display:flex;gap:14px;flex-wrap:wrap;color:var(--chalk-dim);font-size:12.5px;margin-bottom:14px;}
 .meta-row b{color:var(--chalk);font-weight:600;}
-.compare-note{font-size:12px;color:var(--brass);margin:10px 0 12px;font-style:italic;}
+.compare-note{font-size:13.5px;line-height:1.55;color:var(--chalk);background:var(--panel-alt);border-radius:8px;padding:10px 12px;margin:10px 0 12px;}
 
 table{width:100%;border-collapse:collapse;font-size:13px;}
-th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-dim);padding:6px 8px;border-bottom:1px solid var(--line);}
+th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-dim);padding:6px 8px;border-bottom:1px solid var(--line);}
 td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
 tr:last-child td{border-bottom:none;}
 .ex-name{color:var(--chalk);font-weight:600;}
-.ex-sets{font-family:'IBM Plex Mono',monospace;color:var(--brass);white-space:nowrap;}
+.ex-sets{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;}
 .ex-cue{color:var(--chalk-dim);}
+p.ex-cue{font-size:14px;margin:10px 0 0;}
 .ex-cue:empty::before{content:"—";color:var(--chalk-dim);}
 
 .section-label{display:flex;align-items:center;gap:8px;margin:22px 0 10px;}
 .section-label .line{flex:1;height:1px;background:var(--line);}
-.section-label span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk-dim);}
+.section-label span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chalk-dim);}
 
-.addin-block{background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--steel);border-radius:8px;padding:12px 14px;margin-bottom:10px;}
-.addin-block.core{border-left-color:var(--brass);}
+.addin-block{background:var(--panel-alt);border-radius:10px;padding:6px 14px;margin-bottom:10px;}
+.addin-title{padding-top:6px;}
 .addin-title{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--chalk);margin-bottom:2px;}
 .addin-meta{font-size:11.5px;color:var(--chalk-dim);margin-bottom:8px;font-family:'IBM Plex Mono',monospace;}
-.or-divider{text-align:center;color:var(--chalk-dim);font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;margin:8px 0;text-transform:uppercase;}
+.or-divider{text-align:center;color:var(--chalk-dim);font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:.05em;margin:8px 0;text-transform:uppercase;}
 
 .log-table input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--chalk);font-family:'Inter',sans-serif;font-size:12.5px;padding:4px 2px;}
-.log-table input::placeholder{color:#5c5d61;}
-.log-table th{font-size:10px;}
+.log-table input::placeholder{color:#85868a;}
+.log-table th{font-size:11px;}
 
 .lib-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;}
 .lib-card h3{margin:0 0 2px;font-size:17px;color:var(--chalk);}
@@ -131,8 +142,10 @@ tr:last-child td{border-bottom:none;}
 .empty-hint{color:var(--chalk-dim);font-size:13px;text-align:center;padding:40px 10px;}
 
 /* ---- frequency filter ---- */
+.tabbar,.subtabbar,.freq-filter-wrap,#weekNav>.filt-group{max-width:760px;margin-left:auto;margin-right:auto;}
+#weekNav>.filt-group{padding:8px 16px 0;margin-bottom:4px;}
 .freq-filter-wrap{padding:2px 16px 10px;}
-.freq-filter-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk-dim);margin-bottom:8px;}
+.freq-filter-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chalk-dim);margin-bottom:8px;}
 .freq-filter{display:flex;gap:6px;}
 .freq-filter button{flex:1;padding:9px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;cursor:pointer;}
 .freq-filter button.active{background:var(--steel);border-color:var(--steel);color:#0c1b22;}
@@ -141,15 +154,14 @@ tr:last-child td{border-bottom:none;}
 
 /* ---- category bar ---- */
 /* ---- home button (small) ---- */
-.catbar{padding:2px 16px 4px;}
-.home-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);cursor:pointer;padding:0;}
+.home-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk);cursor:pointer;padding:0;}
 .home-btn:hover{border-color:var(--brass);color:var(--brass);}
-.home-btn svg{width:16px;height:16px;}
+.home-btn svg{width:20px;height:20px;}
 
 /* ---- source attribution ---- */
-.source-tag{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);background:var(--panel-alt);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:10px;}
+.source-tag{font-size:12px;line-height:1.45;color:var(--chalk-dim);margin-bottom:10px;}
 .source-tag a{color:var(--steel);text-decoration:none;}
-.level-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:2px 6px;border-radius:5px;background:rgba(93,140,166,.15);color:var(--steel);margin-left:6px;}
+.level-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 6px;border-radius:5px;background:rgba(93,140,166,.15);color:var(--steel);margin-left:6px;}
 .mistake-block{margin-top:10px;padding:9px 12px;background:rgba(176,106,76,.1);border:1px solid var(--rust-dim);border-radius:8px;font-size:12.5px;color:var(--chalk-dim);}
 .mistake-block b{color:var(--rust);}
 .variant-label{font-family:'Oswald',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--brass);margin:12px 0 4px;}
@@ -161,9 +173,9 @@ tr:last-child td{border-bottom:none;}
 .video-link:hover{background:rgba(93,140,166,.2);}
 .video-link svg{width:11px;height:11px;flex:none;}
 .ex-vids{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
-.ex-vids .video-link{font-size:11px;padding:3px 8px;color:var(--brass);background:rgba(201,162,75,.1);border-color:var(--brass-dim);}
-.ex-vids .video-link:hover{background:rgba(201,162,75,.2);}
-.ex-vids .video-link svg{width:10px;height:10px;}
+.ex-vids .video-link{font-size:12px;font-weight:500;min-height:32px;padding:4px 11px;color:var(--chalk);background:transparent;border-color:var(--line);}
+.ex-vids .video-link:hover{border-color:var(--accent);background:transparent;}
+.ex-vids .video-link svg{width:14px;height:14px;color:var(--accent);}
 .action-btn{padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel-alt);color:var(--chalk);font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;}
 .action-btn:hover{border-color:var(--brass);color:var(--brass);}
 .action-btn.primary{background:var(--brass);color:#1a1508;border-color:var(--brass);}
@@ -178,7 +190,7 @@ tr:last-child td{border-bottom:none;}
 .luke-photos{display:flex;gap:8px;margin:10px 0 12px;}
 .luke-photo{width:120px;text-align:center;flex:none;}
 .luke-photo img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;object-fit:cover;aspect-ratio:3/4;}
-.luke-photo .cap{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--chalk-dim);margin-top:5px;}
+.luke-photo .cap{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chalk-dim);margin-top:5px;}
 
 /* ---- accordion (Luke Knapp exercise details) ---- */
 .accordion{border:1px solid var(--line);border-radius:9px;margin-top:10px;overflow:hidden;}
@@ -191,32 +203,33 @@ tr:last-child td{border-bottom:none;}
 .accordion-body-inner{padding:14px;}
 
 /* ---- home ---- */
-.home-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:11px;cursor:pointer;transition:border-color .15s ease, transform .15s ease;}
-.home-card:hover{border-color:var(--brass);transform:translateY(-2px);}
-.home-card-kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:5px;}
-.home-card h2{font-size:19px;margin:0 0 5px;color:var(--chalk);}
-.home-card p{font-size:12.5px;line-height:1.5;color:var(--chalk-dim);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.home-card-cta{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--brass);}
-#homeCoreCard .home-card-kicker{color:var(--brass);}
-#homeCoreCard .home-card-cta{color:var(--steel);}
-#homeCoreCard:hover{border-color:var(--steel);}
-#homeUpperCard .home-card-kicker{color:var(--rust);}
-#homeUpperCard .home-card-cta{color:var(--rust);}
-#homeUpperCard:hover{border-color:var(--rust);}
-.upper-note{font-size:12px;color:var(--chalk-dim);background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--rust);border-radius:8px;padding:11px 13px;line-height:1.55;margin:16px 16px 2px;}
-.upper-note b{color:var(--rust);}
-.upper-note.moss{border-left-color:var(--moss);}
-.upper-note.moss b{color:var(--moss);}
-#homeCoreAbdosCard .card-prog-bar span{background:var(--plum);}
-#homeCoreAbdosCard .home-card-kicker{color:var(--plum);}
-#homeCoreAbdosCard .home-card-cta{color:var(--plum);}
-#homeCoreAbdosCard:hover{border-color:var(--plum);}
+.home-card{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:border-color .15s ease;}
+.home-card:hover,.home-card:active{border-color:var(--accent);}
+.home-card-body{flex:1;min-width:0;}
+.home-card h2{font-size:20px;line-height:1.2;margin:0;color:var(--chalk);}
+.home-card p{font-size:13.5px;line-height:1.45;color:var(--chalk-dim);margin:4px 0 0;}
+.home-card .go{flex:none;width:20px;height:20px;color:var(--accent);}
+.home-card-kicker{font-size:12px;color:var(--chalk-dim);margin-bottom:5px;}
+#homeUpperCard{--accent:var(--rust);}
+#homeLowerCard,#homeOnGuideCard{--accent:var(--moss);}
+#homeCoreAbdosCard{--accent:var(--plum);}
+.ref-list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.ref-list .home-card{--accent:var(--steel);background:none;border:0;border-radius:0;padding:13px 16px;}
+.ref-list .home-card+.home-card{border-top:1px solid var(--line);}
+.ref-list .home-card:hover{background:var(--panel-alt);}
+.ref-list .home-card:focus-visible{outline-offset:-3px;}
+.ref-list .home-card h2{font-size:16px;}
+.ref-list .home-card p{font-size:13px;margin-top:2px;}
+.upper-note{max-width:728px;margin:14px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.6;color:var(--chalk-dim);}
+.upper-note summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;cursor:pointer;color:var(--chalk);font-weight:600;list-style:none;}
+.upper-note summary::-webkit-details-marker{display:none;}
+.upper-note summary svg{width:16px;height:16px;color:var(--accent);transition:transform .15s;}
+.upper-note[open] summary svg{transform:rotate(180deg);}
+.upper-note>div{padding:0 14px 13px;}
+.upper-note b{color:var(--chalk);}
+@media (max-width:760px){.upper-note{margin-left:16px;margin-right:16px;}}
 .badge.core{background:rgba(185,139,201,.16);color:var(--plum);}
-.plate.plum.active{border-color:var(--plum);box-shadow:0 0 0 1px rgba(185,139,201,.55);}
-.plate.plum .plate-fill{background:var(--plum);}
-.chip.plum{border-color:var(--plum-dim);}
-.chip.selected.plum{background:var(--plum);color:#1a121e;border-color:var(--plum);}
-.core-block{border:1px solid var(--line);border-left:3px solid var(--plum);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--panel-alt);}
+.core-block{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--panel-alt);}
 .core-fmt{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--chalk);margin-bottom:2px;}
 .core-meta{font-size:12px;color:var(--chalk-dim);margin-bottom:8px;}
 .core-item{font-size:13.5px;line-height:1.5;color:var(--chalk);padding:4px 0;border-top:1px solid rgba(255,255,255,.04);}
@@ -229,7 +242,7 @@ tr:last-child td{border-bottom:none;}
 .core-tip{font-size:12.5px;line-height:1.5;color:var(--plum);border-left:2px solid var(--plum-dim);padding-left:9px;margin-top:9px;}
 .guide-link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:8px;border:1px solid var(--moss-dim);background:transparent;color:var(--moss);font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;}
 .guide-link-btn:hover{background:rgba(124,154,91,.12);}
-.onguide-hero{background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--moss);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+.onguide-hero{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
 .onguide-hero h2{margin:0 0 6px;font-size:20px;color:var(--chalk);}
 .onguide-hero p{margin:0;font-size:13px;line-height:1.55;color:var(--chalk-dim);}
 .guide-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
@@ -246,10 +259,10 @@ tr:last-child td{border-bottom:none;}
 .home-section{display:flex;align-items:center;gap:10px;margin:6px 2px 14px;}
 .home-section + .home-card{margin-top:0;}
 .home-section.reference{margin-top:30px;}
-.home-section .hs-title{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;}
+.home-section .hs-title{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
 .home-section.programs .hs-title{color:var(--brass);}
 .home-section.reference .hs-title{color:var(--steel);}
-.home-section .hs-count{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--chalk-dim);white-space:nowrap;}
+.home-section .hs-count{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--chalk-dim);white-space:nowrap;}
 .home-section .line{flex:1;height:1px;background:var(--line);}
 
 /* ---- core library home ---- */
@@ -265,7 +278,7 @@ tr:last-child td{border-bottom:none;}
 @media (max-width:520px){.core-grid{grid-template-columns:1fr;}}
 .mini-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:border-color .15s ease, transform .15s ease;}
 .mini-card:hover{border-color:var(--steel);transform:translateY(-2px);}
-.mini-card .home-card-kicker{margin-bottom:6px;font-size:9.5px;}
+.mini-card .home-card-kicker{margin-bottom:6px;font-size:11px;}
 .mini-card h3{font-size:16px;margin:0 0 6px;color:var(--chalk);}
 .mini-card p{font-size:12px;line-height:1.5;color:var(--chalk-dim);margin:0;}
 
@@ -275,7 +288,7 @@ tr:last-child td{border-bottom:none;}
 .guide-card li{font-size:13.5px;line-height:1.55;color:var(--chalk);margin-bottom:6px;}
 .guide-card li b{color:var(--brass);}
 .guide-card h3{font-size:16px;margin:0 0 10px;color:var(--chalk);}
-.guide-card .kicker{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:6px;}
+.guide-card .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--steel);margin-bottom:6px;}
 .guide-quote{border-left:3px solid var(--brass);padding-left:12px;color:var(--chalk-dim);font-size:13px;font-style:italic;margin:14px 0;}
 ::-webkit-scrollbar{height:6px;}
 ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
@@ -294,12 +307,9 @@ tr:last-child td{border-bottom:none;}
     border:1px solid var(--line);border-radius:9px;background:var(--panel-alt);
     padding:11px 13px;margin-bottom:8px;
   }
-  table:not(.log-table) tr:has(td.ex-name) td.ex-name{font-size:14px;font-weight:600;margin-bottom:5px;line-height:1.3;}
-  table:not(.log-table) tr:has(td.ex-name) td.ex-sets{
-    display:inline-block;white-space:normal;font-size:12px;
-    background:rgba(201,162,75,.13);color:var(--brass);padding:2px 8px;border-radius:5px;margin-bottom:6px;
-  }
-  table:not(.log-table) tr:has(td.ex-name) td.ex-cue{font-size:12.5px;line-height:1.5;}
+  table:not(.log-table) tr:has(td.ex-name) td.ex-name{font-size:15px;font-weight:600;line-height:1.3;}
+  table:not(.log-table) tr:has(td.ex-name) td.ex-sets{font-size:14px;padding:4px 0 2px;}
+  table:not(.log-table) tr:has(td.ex-name) td.ex-cue{font-size:13.5px;line-height:1.5;}
   table:not(.log-table) tr:has(td.ex-name) td.ex-cue:empty{display:none;}
   table:not(.log-table) tr:has(td.ex-name) td.ex-cue:empty::before{content:none;}
 
@@ -308,64 +318,71 @@ tr:last-child td{border-bottom:none;}
   table:not(.log-table) tr:not(:has(td.ex-name)):last-child td{border-bottom:none;}
 
   /* compact the log table so 4 fields fit */
-  .log-table th{font-size:9px;padding:5px 3px;letter-spacing:.01em;}
+  .log-table th{font-size:11px;padding:5px 3px;letter-spacing:.01em;}
   .log-table td{padding:5px 3px;}
   .log-table input{font-size:12px;padding:4px 1px;}
 
   /* tighten containers and prevent horizontal overflow */
   .card{padding:15px 14px;}
-  .addin-block{padding:11px 11px;}
+  .addin-block{padding:4px 12px;}
+  /* dentro un blocco gli esercizi sono righe, non altre card annidate */
+  .addin-block table:not(.log-table) tr:has(td.ex-name){border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 0;margin:0;}
+  .addin-block table:not(.log-table) tr:has(td.ex-name):last-child{border-bottom:0;}
+  /* sotto i 16px iOS ingrandisce la pagina quando tocchi un campo */
+  .log-fields input,.time-input,.time-inline,.ex-weight select,#pctInput{font-size:16px !important;}
   .content{padding:16px 13px 40px;}
-  .appbar{padding:16px 14px 10px;}
-  .appbar-title h1{font-size:20px;}
-  .plates,.week-block,.freq-filter-wrap,.catbar,.tabbar,.subtabbar{padding-left:13px;padding-right:13px;}
-  .home-card{padding:18px 16px;}
-  .home-card h2{font-size:21px;}
-  .home-card p{font-size:13px;}
-  .card-head h2{font-size:18px;}
+    .appbar-title span{display:none;}
+  .appbar-inner,.plates,.upper-nav,.freq-filter-wrap,.tabbar,.subtabbar{padding-left:13px;padding-right:13px;}
+  .upper-note{margin-left:13px;margin-right:13px;}
+  .upper-nav{flex-direction:column;}
+  .plates{gap:4px;}
+        .card-head h2{font-size:18px;}
   .luke-photos{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;}
   .luke-photo{width:104px;}
   .exercise-glossary{gap:5px;}
 }
 @media (max-width:380px){
-  .chip{min-width:40px;height:40px;}
-  .log-table th{font-size:8.5px;}
+  .log-table th{font-size:11px;}
   .home-section .hs-count{display:none;}
 }
 
 /* log / completion / resume */
 .log-wrap{display:flex;flex-direction:column;gap:8px;}
 .log-row{background:var(--panel-alt);border:1px solid var(--line);border-radius:9px;padding:10px 12px;}
-.log-ex{font-size:13px;color:var(--chalk);font-weight:600;margin-bottom:8px;line-height:1.3;}
+.log-ex{font-size:14px;color:var(--chalk);font-weight:600;margin-bottom:8px;line-height:1.3;}
 .log-fields{display:flex;gap:8px;flex-wrap:wrap;}
-.log-fields input{background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--chalk);font-family:'Inter',system-ui,sans-serif;font-size:13px;padding:8px 9px;min-width:0;}
+.log-fields input{background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--chalk);font-family:'Inter',system-ui,sans-serif;font-size:14px;padding:10px;min-width:0;}
 .log-fields input:focus{outline:none;border-color:var(--brass);}
 .log-w{flex:1 1 90px;} .log-r{flex:0 0 66px;} .log-n{flex:1 1 100%;}
-.log-fields input::placeholder{color:#5c5d61;}
+.log-fields input::placeholder{color:#85868a;}
 .log-hint{font-size:11px;color:var(--brass);margin-top:7px;font-family:'IBM Plex Mono',monospace;letter-spacing:.02em;}
 .log-hint:empty{display:none;}
-.complete-btn{width:100%;margin-top:18px;padding:14px;border-radius:12px;cursor:pointer;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--brass);color:#1a1508;border:1px solid var(--brass);transition:background .15s,color .15s;}
-.complete-btn.done{background:transparent;color:var(--brass);}
+.complete-btn{width:100%;margin-top:18px;padding:14px;border-radius:12px;cursor:pointer;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);transition:background .15s,color .15s;}
+.complete-btn.done{background:transparent;color:var(--accent);}
 .complete-btn:active{transform:scale(.99);}
-.done-chip{margin-top:12px;padding:8px 14px;border-radius:8px;cursor:pointer;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:transparent;border:1px solid var(--brass-dim);color:var(--brass);}
-.done-chip.done{background:var(--brass);color:#1a1508;border-color:var(--brass);}
+.done-chip{margin-top:12px;padding:8px 14px;border-radius:8px;cursor:pointer;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:transparent;border:1px solid var(--accent-dim);color:var(--accent);}
+.done-chip.done{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 .done-chip:active{transform:scale(.98);}
+.pager{display:flex;gap:8px;margin-top:10px;}
+.pager button{flex:1;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--chalk);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;}
+.pager button:hover:not(:disabled){border-color:var(--accent);}
+.pager button:disabled{opacity:.35;cursor:default;}
 #homeResume:empty{display:none;}
-.resume-card{background:linear-gradient(135deg,var(--panel),var(--panel-alt));border:1px solid var(--brass-dim);border-radius:14px;padding:15px 18px;margin-bottom:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s;}
+.resume-card{background:linear-gradient(135deg,var(--panel),var(--panel-alt));border:1px solid var(--brass-dim);border-radius:12px;padding:15px 16px;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s;}
 .resume-card:hover{border-color:var(--brass);}
-.resume-card .rk{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);}
+.resume-card .rk{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);}
 .resume-card .rt{font-family:'Oswald',sans-serif;font-size:17px;text-transform:uppercase;color:var(--chalk);margin-top:4px;letter-spacing:.02em;}
 .resume-card .rcta{font-family:'Oswald',sans-serif;color:var(--brass);font-size:22px;flex:none;}
 .store-warn{font-size:12px;line-height:1.5;color:var(--chalk-dim);background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--rust);border-radius:8px;padding:11px 13px;margin-bottom:16px;}
 .wod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
 .wod-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
 .wod-card.hl{border-color:var(--brass);background:linear-gradient(135deg,var(--panel),var(--panel-alt));}
-.wod-fmt{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:4px;}
+.wod-fmt{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-bottom:4px;}
 .wod-card h3{margin:0 0 8px;font-family:'Oswald',sans-serif;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:var(--chalk);}
 .wod-lines{margin:0;padding-left:18px;}
 .wod-lines li{font-size:13.5px;line-height:1.6;color:var(--chalk);margin-bottom:2px;}
 .filt-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-.filt-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk-dim);margin-right:2px;}
+.filt-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chalk-dim);margin-right:2px;}
 .filt-chip{appearance:none;-webkit-appearance:none;background:var(--panel);border:1px solid var(--line);color:var(--chalk-dim);border-radius:99px;font-family:'Inter',system-ui,sans-serif;font-size:12.5px;padding:6px 12px;cursor:pointer;transition:background .12s,border-color .12s,color .12s;}
 .filt-chip.on{background:var(--brass);border-color:var(--brass);color:#1a1508;font-weight:600;}
 .cal-open{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s;}
@@ -376,16 +393,16 @@ tr:last-child td{border-bottom:none;}
 .home-top-row #homeResume .resume-card{flex:1;margin-bottom:0;}
 .home-top-row .rt{font-size:15px;}
 .cal-open:hover{border-color:var(--steel);}
-.cal-open .rk{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+.cal-open .rk{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);}
 .cal-open .rt{font-family:'Oswald',sans-serif;font-size:17px;text-transform:uppercase;color:var(--chalk);margin-top:4px;letter-spacing:.02em;}
 .cal-open .rcta{font-size:22px;flex:none;}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
 .cal-month{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--chalk);}
-.cal-nav{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--brass);font-size:22px;line-height:1;cursor:pointer;}
+.cal-nav{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--brass);font-size:22px;line-height:1;cursor:pointer;}
 .cal-nav:hover{border-color:var(--brass);}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
-.cal-dow{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-dim);padding-bottom:4px;}
-.cal-cell{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--chalk);cursor:pointer;}
+.cal-dow{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-dim);padding-bottom:4px;}
+.cal-cell{position:relative;aspect-ratio:1;max-height:72px;width:100%;padding:0;font-family:inherit;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--chalk);cursor:pointer;}
 .cal-cell.empty{border:none;background:none;cursor:default;}
 .cal-cell.has{border-color:var(--brass-dim);}
 .cal-cell.today{box-shadow:inset 0 0 0 1px var(--steel);}
@@ -394,20 +411,20 @@ tr:last-child td{border-bottom:none;}
 .cal-cell.sel .cal-dot{background:#1a1508;}
 .cal-daylist{margin-top:18px;}
 .cal-daytitle{font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--chalk);margin-bottom:10px;}
-.cal-act{font-size:13.5px;color:var(--chalk);background:var(--panel-alt);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:8px;padding:10px 12px;margin-bottom:7px;}
+.cal-act{font-size:13.5px;color:var(--chalk);background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:7px;}
 .cal-empty{font-size:13px;color:var(--chalk-dim);font-style:italic;}
 .ex-weight{margin-top:8px;}
-.ex-weight select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background:var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c9a24b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 9px center;border:1px solid var(--brass-dim);border-radius:8px;color:var(--chalk);font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:6px 28px 6px 10px;cursor:pointer;}
+.ex-weight select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background:var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c9a24b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 9px center;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font-family:'Inter',sans-serif;font-size:12.5px;padding:6px 28px 6px 10px;cursor:pointer;}
 .ex-weight select:focus{outline:none;border-color:var(--brass);}
 .ex-weight select option{background:var(--panel);color:var(--chalk);}
 .time-field{margin-top:16px;background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
-.time-field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-dim);margin-bottom:8px;}
+.time-field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-dim);margin-bottom:8px;}
 .time-input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--chalk);font-family:'Inter',system-ui,sans-serif;font-size:14px;padding:10px 11px;}
 .time-input:focus{outline:none;border-color:var(--brass);}
-.time-input::placeholder{color:#5c5d61;}
+.time-input::placeholder{color:#85868a;}
 .time-inline{background:var(--bg);border:1px solid var(--brass-dim);border-radius:6px;color:var(--chalk);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:4px 9px;width:130px;max-width:100%;}
 .time-inline:focus{outline:none;border-color:var(--brass);}
-.time-inline::placeholder{color:#5c5d61;}
+.time-inline::placeholder{color:#85868a;}
 @media (max-width:600px){
   table.test-table tr:has(td.ex-name) td.ex-sets{display:block;background:none;color:var(--brass);padding:0;margin:6px 0;border-radius:0;white-space:normal;}
 }
@@ -419,7 +436,7 @@ tr:last-child td{border-bottom:none;}
 .stats-card{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--panel),var(--panel-alt));border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
 .stats-card .stat{flex:1;text-align:center;}
 .stats-card .stat-num{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--brass);line-height:1;}
-.stats-card .stat-lab{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);margin-top:6px;}
+.stats-card .stat-lab{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);margin-top:6px;}
 .stats-card .stat-div{width:1px;align-self:stretch;background:var(--line);}
 .stats-hint{font-size:12.5px;color:var(--chalk-dim);text-align:center;margin:-4px 0 16px;}
 /* program progress on cards */
@@ -427,75 +444,55 @@ tr:last-child td{border-bottom:none;}
 .card-prog-bar{flex:1;height:6px;background:var(--panel-alt);border-radius:99px;overflow:hidden;}
 .card-prog-bar span{display:block;height:100%;width:0;background:var(--brass);border-radius:99px;transition:width .4s ease;}
 .card-prog-txt{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--chalk-dim);min-width:34px;text-align:right;}
-#homeUpperCard .card-prog-bar span{background:var(--rust);}
-#homeLowerCard .card-prog-bar span{background:var(--moss);}
-#homeLowerCard .home-card-kicker{color:var(--moss);}
-#homeLowerCard .home-card-cta{color:var(--moss);}
-#homeLowerCard:hover{border-color:var(--moss);}
-#homeOnGuideCard .home-card-kicker{color:var(--moss);}
-#homeOnGuideCard .home-card-cta{color:var(--moss);}
-#homeOnGuideCard:hover{border-color:var(--moss);}
 .badge.lower{background:rgba(124,154,91,.16);color:var(--moss);}
-.plate.moss.active{border-color:var(--moss);box-shadow:0 0 0 1px rgba(124,154,91,.55);}
-.plate.moss .plate-fill{background:var(--moss);}
-.chip.lower{border-color:var(--moss-dim);}
-.chip.selected.lower{background:var(--moss);color:#12180a;border-color:var(--moss);}
-.deload-note{border-left:3px solid var(--steel);}
-.pr-note{border-left:3px solid var(--rust);}
 /* backup */
-.backup-row{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;}
-/* ---- Home layout: Calendario + due colonne (Guida | Programmi) ---- */
-.cal-block{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer;transition:border-color .15s ease, transform .15s ease;}
-.cal-block:hover{border-color:var(--steel);transform:translateY(-2px);}
-.cal-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.cal-block-head .cbh-title{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
-.cal-block-head .cbh-cta{font-size:17px;}
-.cal-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.cal-tile{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;}
-.cal-tile .ct-num{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:var(--chalk);line-height:1;}
-.cal-tile .ct-lab{font-size:11px;color:var(--chalk-dim);margin-top:5px;}
-.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;}
-.home-col{display:flex;flex-direction:column;min-width:0;}
-.home-col-head{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:2px 2px 8px;}
-.home-col.guida .home-col-head{color:var(--steel);}
-.home-col.prog .home-col-head{color:var(--brass);}
-.home-col-cards{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between;}
-.home-grid .home-card{padding:13px 12px;margin-bottom:0;}
-.home-grid .home-card .home-card-kicker{font-size:9px;letter-spacing:.08em;margin-bottom:6px;line-height:1.3;}
-.home-grid .home-card h2{font-size:16px;line-height:1.15;margin-bottom:6px;}
-.home-grid .home-card p{display:none;}
-.home-grid .home-card .card-prog{margin-top:8px;margin-bottom:9px;}
-.home-grid .home-card-cta{font-size:11px;}
-.ref-card .home-card-cta{color:var(--steel);}
-.ref-card:hover{border-color:var(--steel);}
-.guide-sheet-head{font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:.03em;color:var(--chalk);margin:2px 2px 12px;}
-.backup-btn{flex:1;min-width:96px;padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,color .15s;}
+.backup-row{display:flex;gap:8px;flex-wrap:wrap;}
+/* ---- Home: diario, programmi, guide ---- */
+.home-h{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--chalk);margin:26px 2px 10px;}
+.cal-block{--accent:var(--steel);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;cursor:pointer;transition:border-color .15s ease;}
+.cal-block:hover{border-color:var(--accent);}
+.cal-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cal-block-head h2{font-size:17px;font-weight:600;margin:0;}
+.cal-block-head svg{width:20px;height:20px;color:var(--accent);}
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--chalk-dim);}
+.wd i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-style:normal;font-size:13px;font-weight:600;color:var(--chalk);}
+.wd.today{color:var(--chalk);font-weight:600;}
+.wd.today i{border:2px solid var(--steel);}
+.wd.done i{background:var(--brass);border-color:var(--brass);color:#1a1508;}
+.wd.today.done i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--steel);}
+.week-sum{margin:14px 0 0;font-size:13.5px;color:var(--chalk-dim);}
+.week-sum b{color:var(--chalk);}
+.prog-list{display:flex;flex-direction:column;gap:10px;}
+.home-card .card-prog{margin:12px 0 0;}
+.home-card .card-prog-bar{background:var(--line);}
+.home-card .card-prog-bar span{background:var(--accent);}
+.home-card .card-prog-txt{font-family:inherit;font-size:12.5px;min-width:0;white-space:nowrap;}
+.backup-btn{flex:1;min-width:96px;padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--chalk-dim);font-family:'Inter',sans-serif;font-size:14px;font-weight:500;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s;}
 .backup-btn:hover{border-color:var(--brass-dim);color:var(--chalk);}
 .backup-btn.danger:hover{border-color:var(--rust);color:var(--rust);}
 /* calendar extras */
 .cal-month-wrap{text-align:center;}
-.cal-count{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--chalk-dim);margin-top:3px;}
+.cal-count{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--chalk-dim);margin-top:3px;}
 .cal-toolbar{display:flex;justify-content:center;margin-bottom:14px;}
-.cal-today-btn{padding:6px 16px;border-radius:8px;border:1px solid var(--brass-dim);background:transparent;color:var(--brass);font-family:'Oswald',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;}
+.cal-today-btn{min-height:40px;padding:6px 18px;border-radius:8px;border:1px solid var(--brass-dim);background:transparent;color:var(--brass);font-family:'Oswald',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;}
 .cal-today-btn:hover{border-color:var(--brass);}
-/* completed-week check on plates */
-.plate.full::before{content:"✓";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:9px;font-weight:700;color:#1a1508;line-height:1;z-index:1;}
 /* soft card transition */
 @keyframes cardIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 #dayDetail>.card,#upperDayDetail>.card,#coreDetail>.card{animation:cardIn .22s ease;}
-@media (prefers-reduced-motion:reduce){#dayDetail>.card,#upperDayDetail>.card,#coreDetail>.card{animation:none;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
 .mini-list{margin:6px 0 0;padding-left:18px;}
 .mini-list li{font-size:12.5px;line-height:1.55;color:var(--chalk-dim);margin-bottom:4px;}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin:4px 0 6px;}
 .data-table{border-collapse:collapse;width:100%;}
-.data-table th{background:var(--panel-alt);color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:8px 10px;white-space:nowrap;}
+.data-table th{background:var(--panel-alt);color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:8px 10px;white-space:nowrap;}
 .data-table td{padding:7px 10px;border-top:1px solid var(--line);color:var(--chalk);white-space:nowrap;font-size:12.5px;}
 .data-table td:first-child{color:var(--brass);font-family:'IBM Plex Mono',monospace;}
 .reps-table .data-table td:first-child{color:var(--chalk);font-family:inherit;}
 .scale-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;}
 .scale-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;}
-.scale-head h3{margin:0;font-size:16px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;}
-.scale-rx{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--rust);white-space:nowrap;flex:none;letter-spacing:.03em;}
+.scale-head h3{flex:none;max-width:65%;margin:0;font-size:16px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;}
+.scale-rx{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--rust);flex:0 1 auto;}
 .scale-card ol{margin:0;padding-left:20px;}
 .scale-card li{font-size:13px;line-height:1.55;color:var(--chalk-dim);margin-bottom:4px;}
 .scale-note{font-size:11.5px;color:var(--chalk-dim);line-height:1.5;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);opacity:.85;}
@@ -511,95 +508,86 @@ tr:last-child td{border-bottom:none;}
   .table-scroll table.data-table th,
   .table-scroll table.data-table td{display:revert !important;}
   .table-scroll table.data-table{display:table !important;width:max-content;min-width:100%;}
-  .table-scroll table.data-table th,.table-scroll table.data-table td{white-space:nowrap;font-size:11.5px;padding:6px 9px;}
+  .table-scroll table.data-table th,.table-scroll table.data-table td{white-space:nowrap;font-size:12.5px;padding:7px 10px !important;}
 }
 </style>
 </head>
 <body>
 
-<div class="appbar">
-  <div class="appbar-title">
-    <h1 id="appTitle">O.N. Program</h1><span id="appTitleTag">Upper &amp; Lower Body</span>
+<header class="appbar">
+  <div class="appbar-inner">
+    <button type="button" id="catHome" class="home-btn" title="Home" aria-label="Torna alla home" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg></button>
+    <div class="appbar-text">
+      <div class="appbar-title"><h1 id="appTitle">O.N. Program</h1><span id="appTitleTag"></span></div>
+      <div class="appbar-sub" id="appSub"></div>
+    </div>
   </div>
-  <div class="appbar-sub" id="appSub">48 allenamenti · manubri + corpo libero · 3 test giorno "100 Burpee"</div>
-</div>
-
-<div class="catbar" id="catBar">
-  <button id="catHome" class="home-btn" title="Home" aria-label="Torna alla home" style="display:none;">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/></svg>
-  </button>
-</div>
+</header>
 
 <div id="homeCategory">
   <div class="content">
     <div id="homeResume"></div>
-    <div class="cal-block" id="homeCalBlock">
-      <div class="cal-block-head"><span class="cbh-title">Calendario</span><span class="cbh-cta">📅</span></div>
-      <div class="cal-tiles" id="homeCalTiles"></div>
+    <div class="cal-block" id="homeCalBlock" role="button" tabindex="0">
+      <div class="cal-block-head"><h2>Calendario</h2><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></div>
+      <div id="homeCalTiles"></div>
     </div>
 
-    <div class="home-grid">
-      <div class="home-col guida">
-        <div class="home-col-head">Guida</div>
-        <div class="home-col-cards">
-          <div class="home-card" id="homeOnGuideCard">
-          <div class="home-card-kicker">Metodo · Ornella Nicolosi</div>
-          <h2>Guida al metodo O.N.</h2>
-          <p>Il metodo comune a Upper e Lower Body: come trovare i carichi (RM), il warm-up in salita, la progressione sui 3 cicli, recupero e cool-down, la settimana di scarico e la settimana di PR.</p>
-          <div class="home-card-cta">Apri la guida →</div>
-        </div>
-          <div class="home-card ref-card" id="homeScalingCard">
-          <div class="home-card-kicker">Mayhem Athlete</div>
-          <h2>Scaling &amp; Sostituzioni</h2>
-          <p>Come scalare e con cosa sostituire un movimento troppo difficile o senza attrezzo, più le conversioni cardio per distanza e calorie.</p>
-          <div class="home-card-cta">Apri →</div>
-        </div>
-          <div class="home-card ref-card" id="homeRpeCard">
-          <div class="home-card-kicker">Mayhem Athlete</div>
-          <h2>Guide RPE</h2>
-          <p>Scala dello sforzo percepito per conditioning, forza e bodybuilding.</p>
-          <div class="home-card-cta">Apri →</div>
-        </div>
-          <div class="home-card ref-card" id="homePctCard">
-          <div class="home-card-kicker">Beraldo · Pignatti</div>
-          <h2>% del Massimale</h2>
-          <p>Tabella dei carichi per ogni percentuale del massimale, con calcolatore dal tuo 1RM e ripetizioni a ritmo lento.</p>
-          <div class="home-card-cta">Apri →</div>
-        </div>
-        </div>
-      </div>
-      <div class="home-col prog">
-        <div class="home-col-head">Programmi</div>
-        <div class="home-col-cards">
-          <div class="home-card" id="homeUpperCard">
-          <div class="home-card-kicker">8 settimane · sbarra, KB, manubri, elastici</div>
+    <h2 class="home-h">Programmi</h2>
+    <div class="prog-list">
+      <div class="home-card" id="homeUpperCard" role="button" tabindex="0">
+        <div class="home-card-body">
+          <div class="home-card-kicker">8 settimane · 3 sedute da 50'–1h</div>
           <h2>Upper Body</h2>
-          <p>8 settimane per rinforzare la parte alta del corpo: forza, massa e la tua prima trazione. 3 sedute a settimana con riscaldamento (mobilità + attivazione), superset ed esercizi con serie, ripetizioni, recupero, note tecniche e video, più il log dei carichi per ogni seduta.</p>
-          <div class="card-prog"><div class="card-prog-bar"><span id="ubProg"></span></div><div class="card-prog-txt" id="ubProgTxt">0%</div></div>
-          <div class="home-card-cta">Apri il programma →</div>
+          <p>Forza, massa e la tua prima trazione.</p>
+          <div class="card-prog"><div class="card-prog-bar"><span id="ubProg"></span></div><div class="card-prog-txt" id="ubProgTxt"></div></div>
         </div>
-          <div class="home-card" id="homeLowerCard">
-          <div class="home-card-kicker">3 mesi · 3 cicli · sbarra, KB, manubri, elastici</div>
-          <h2>Lower Body · Glutei &amp; Gambe</h2>
-          <p>12 settimane su 3 cicli per costruire forza e massa su glutei, quadricipiti e femorali. 3 sedute a settimana con riscaldamento (mobilità + attivazione), esercizi con serie, ripetizioni, recupero e note tecniche, più il log dei carichi. I carichi salgono di ciclo in ciclo (10RM → 8RM → 7RM), con settimana di scarico e settimana di PR finale.</p>
-          <div class="card-prog"><div class="card-prog-bar"><span id="lbProg"></span></div><div class="card-prog-txt" id="lbProgTxt">0%</div></div>
-          <div class="home-card-cta">Apri il programma →</div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+      </div>
+      <div class="home-card" id="homeLowerCard" role="button" tabindex="0">
+        <div class="home-card-body">
+          <div class="home-card-kicker">12 settimane in 3 cicli · 3 sedute a settimana</div>
+          <h2>Lower Body</h2>
+          <p>Forza e massa su glutei, quadricipiti e femorali.</p>
+          <div class="card-prog"><div class="card-prog-bar"><span id="lbProg"></span></div><div class="card-prog-txt" id="lbProgTxt"></div></div>
         </div>
-          <div class="home-card" id="homeCoreAbdosCard">
-          <div class="home-card-kicker">5 settimane · ~15 min · sbarra, KB, DBall, elastici</div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+      </div>
+      <div class="home-card" id="homeCoreAbdosCard" role="button" tabindex="0">
+        <div class="home-card-body">
+          <div class="home-card-kicker">5 settimane · 3 sedute da circa 15 min</div>
           <h2>Core Abdos</h2>
-          <p>5 settimane per rinforzare il centro del corpo, 3 sedute a settimana da circa 15 minuti: addome a terra, addome alla sbarra e portati/carichi. Formati vari (rounds, EMOM, tabata, complex) con 3 livelli — avanzato, intermedio, novizio — e un video per ogni esercizio.</p>
-          <div class="card-prog"><div class="card-prog-bar"><span id="cbProg"></span></div><div class="card-prog-txt" id="cbProgTxt">0%</div></div>
-          <div class="home-card-cta">Apri il programma →</div>
+          <p>Addome a terra, alla sbarra e portati.</p>
+          <div class="card-prog"><div class="card-prog-bar"><span id="cbProg"></span></div><div class="card-prog-txt" id="cbProgTxt"></div></div>
         </div>
-        </div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
       </div>
     </div>
 
+    <h2 class="home-h">Guide</h2>
+    <div class="ref-list">
+      <div class="home-card" id="homeOnGuideCard" role="button" tabindex="0">
+        <div class="home-card-body"><h2>Metodo O.N.</h2><p>Trovare i carichi, warm-up, progressione, recupero</p></div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+      </div>
+      <div class="home-card" id="homeScalingCard" role="button" tabindex="0">
+        <div class="home-card-body"><h2>Scaling &amp; sostituzioni</h2><p>Come scalare o sostituire un movimento</p></div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+      </div>
+      <div class="home-card" id="homeRpeCard" role="button" tabindex="0">
+        <div class="home-card-body"><h2>Scala RPE</h2><p>Sforzo percepito per conditioning, forza e bodybuilding</p></div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+      </div>
+      <div class="home-card" id="homePctCard" role="button" tabindex="0">
+        <div class="home-card-body"><h2>% del massimale</h2><p>Carichi e calcolatore dal tuo 1RM</p></div>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+      </div>
+    </div>
+
+    <h2 class="home-h">I tuoi dati</h2>
     <div class="backup-row">
-      <button id="backupExport" class="backup-btn">↓ Esporta dati</button>
-      <button id="backupImport" class="backup-btn">↑ Importa</button>
-      <button id="backupReset" class="backup-btn danger">Reset</button>
+      <button id="backupExport" class="backup-btn">Esporta</button>
+      <button id="backupImport" class="backup-btn">Importa</button>
+      <button id="backupReset" class="backup-btn danger">Azzera</button>
       <input type="file" id="backupFile" accept="application/json" style="display:none;">
     </div>
   </div>
@@ -653,21 +641,21 @@ tr:last-child td{border-bottom:none;}
 </div>
 
 <div id="upperCategory" style="display:none;">
-  <div class="upper-note" id="upperIntro"></div>
+  <details class="upper-note"><summary>Come funziona il programma<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div id="upperIntro"></div></details>
   <div class="plates" id="upperPlateStrip"></div>
   <div id="upperWeekNav"></div>
   <div class="content" id="upperDayDetail"></div>
 </div>
 
 <div id="lowerCategory" style="display:none;">
-  <div class="upper-note moss" id="lowerIntro"></div>
+  <details class="upper-note"><summary>Come funziona il programma<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div id="lowerIntro"></div></details>
   <div class="plates" id="lowerPlateStrip"></div>
   <div id="lowerWeekNav"></div>
   <div class="content" id="lowerDayDetail"></div>
 </div>
 
 <div id="coreAbdosCategory" style="display:none;">
-  <div class="upper-note" style="border-left-color:var(--plum);" id="coreAbdosIntro"></div>
+  <details class="upper-note"><summary>Come funziona il programma<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div id="coreAbdosIntro"></div></details>
   <div class="plates" id="corePlateStrip"></div>
   <div id="coreWeekNav"></div>
   <div class="content" id="coreDayDetail"></div>
@@ -1257,19 +1245,36 @@ function renderFreqInfo(){
 }
 
 /* ============== RENDER: plate strip ============== */
+function plateEl(w, fill, active, onclick){
+  const el=document.createElement("button"); el.type="button";
+  el.className="plate"+(active?" active":"");
+  const pct=Math.round(fill*100);
+  el.setAttribute("aria-label","Settimana "+w+", completata al "+pct+"%");
+  if(active) el.setAttribute("aria-current","true");
+  el.innerHTML=(fill>=1?"✓":"S"+w)+'<span class="plate-bar"><span class="plate-fill" style="width:'+pct+'%"></span></span>';
+  el.onclick=onclick;
+  return el;
+}
+/* chip di una seduta, con spunta se completata */
+function sessChip(attr, id, n, sub, selected, doneKey){
+  const done=!!store.data.done[doneKey];
+  return `<button type="button" class="chip${selected?" selected":""}" ${attr}="${id}"${selected?' aria-current="true"':""}><span>Seduta ${n}${done?'<span class="chk" role="img" aria-label="completata">✓</span>':""}</span>${sub?`<small>${sub}</small>`:""}</button>`;
+}
+/* seduta precedente / successiva in fondo alla pagina */
+function sessionPager(weeks, prefix, id){
+  const ids=[]; weeks.forEach(w=>w.sessions.forEach((s,i)=>ids.push(`${prefix}-w${w.week}-s${i+1}`)));
+  const k=ids.indexOf(id), prev=ids[k-1], next=ids[k+1];
+  return `<div class="pager"><button type="button" ${prev?`data-go="${prev}"`:"disabled"}>← Precedente</button><button type="button" ${next?`data-go="${next}"`:"disabled"}>Successiva →</button></div>`;
+}
+function wirePager(root, select){
+  root.querySelectorAll("[data-go]").forEach(b=>{ b.onclick=()=>{ select(b.dataset.go); window.scrollTo(0,0); }; });
+}
 function renderPlates(){
   const strip = document.getElementById("plateStrip");
   strip.innerHTML="";
   const total = totalWeeksCount();
   for(let w=1; w<=total; w++){
-    const el=document.createElement("div");
-    el.className="plate";
-    el.dataset.w="S"+w;
-    const f=stdFill(w); if(f>=1) el.classList.add("full");
-    if(weekOfCurrentDay()===w) el.classList.add("active");
-    el.innerHTML='<span class="plate-fill" style="width:'+Math.round(f*100)+'%"></span>';
-    el.onclick=()=>{ jumpToWeek(w); };
-    strip.appendChild(el);
+    strip.appendChild(plateEl(w, stdFill(w), weekOfCurrentDay()===w, ()=>jumpToWeek(w)));
   }
 }
 function weekOfCurrentDay(){
@@ -1586,6 +1591,7 @@ document.getElementById("tabGuide").onclick=()=>setTab("guide");
 let currentCategory = "home";
 function setCategory(cat){
   currentCategory = cat;
+  window.scrollTo(0,0);
   document.getElementById("catHome").style.display = cat==="home" ? "none" : "inline-flex";
   document.getElementById("homeCategory").style.display = cat==="home" ? "block" : "none";
   document.getElementById("standardCategory").style.display = cat==="standard" ? "block" : "none";
@@ -1601,39 +1607,44 @@ function setCategory(cat){
   if(cat==="calendar"){
     document.getElementById("appTitle").textContent="Calendario";
     document.getElementById("appTitleTag").textContent="Diario allenamenti";
-    document.getElementById("appSub").textContent="Le attività che hai completato, giorno per giorno";
+    document.getElementById("appSub").textContent="Le sedute completate, giorno per giorno";
     renderCalendar();
     return;
   }
   if(cat==="home"){
     document.getElementById("appTitle").textContent="O.N. Program";
-    document.getElementById("appTitleTag").textContent="Upper & Lower Body";
-    document.getElementById("appSub").textContent="Due programmi di Ornella Nicolosi + riferimento scaling & sostituzioni";
+    document.getElementById("appTitleTag").textContent="Upper, Lower & Core";
+    document.getElementById("appSub").textContent="I programmi di Ornella Nicolosi";
   } else if(cat==="standard"){
     document.getElementById("appTitle").textContent="The Standard";
-    document.getElementById("appTitleTag").textContent="Programma — 8 Settimane";
+    document.getElementById("appTitleTag").textContent="8 settimane";
     document.getElementById("appSub").textContent='48 allenamenti · manubri + corpo libero · 3 test giorno "100 Burpee"';
   } else if(cat==="upper"){
     document.getElementById("appTitle").textContent="Upper Body";
-    document.getElementById("appTitleTag").textContent="Programma — 8 Settimane";
-    document.getElementById("appSub").textContent="24 sedute · 3 a settimana · forza per la parte alta del corpo (O.N. Program)";
+    document.getElementById("appTitleTag").textContent="8 settimane";
+    document.getElementById("appSub").textContent="24 sedute · forza per la parte alta";
   } else if(cat==="lower"){
     document.getElementById("appTitle").textContent="Lower Body";
-    document.getElementById("appTitleTag").textContent="Programma — 3 Cicli / 12 Settimane";
-    document.getElementById("appSub").textContent="36 sedute · 3 a settimana · glutei & gambe · 10RM → 8RM → 7RM (O.N. Program)";
+    document.getElementById("appTitleTag").textContent="12 settimane";
+    document.getElementById("appSub").textContent="36 sedute · 10RM → 8RM → 7RM";
   } else if(cat==="coreabs"){
     document.getElementById("appTitle").textContent="Core Abdos";
-    document.getElementById("appTitleTag").textContent="Programma — 5 Settimane";
-    document.getElementById("appSub").textContent="15 sedute · 3 a settimana · ~15 min · core & addome (O.N. Program)";
+    document.getElementById("appTitleTag").textContent="5 settimane";
+    document.getElementById("appSub").textContent="15 sedute da circa 15 minuti";
   } else if(cat==="onguide"){
     document.getElementById("appTitle").textContent="Guida O.N.";
-    document.getElementById("appTitleTag").textContent="Metodo — Ornella Nicolosi";
-    document.getElementById("appSub").textContent="Carichi, warm-up, progressione, recupero, scarico e PR week";
+    document.getElementById("appTitleTag").textContent="Ornella Nicolosi";
+    document.getElementById("appSub").textContent="Carichi, progressione, recupero, PR";
     renderOnGuide();
   } else if(cat==="guide"){
-    document.getElementById("appTitle").textContent="Guide & Riferimento";
-    document.getElementById("appTitleTag").textContent="Mayhem Athlete";
-    document.getElementById("appSub").textContent="Scaling e sostituzioni · conversioni cardio · guide RPE";
+    const [t,tag,sub]={
+      scaling:["Scaling & sostituzioni","Mayhem Athlete","Sostituzioni e conversioni cardio"],
+      rpe:["Scala RPE","Mayhem Athlete","Conditioning, forza e bodybuilding"],
+      pct:["% del massimale","Beraldo · Pignatti","Tabella dei carichi e calcolatore"]
+    }[guideView];
+    document.getElementById("appTitle").textContent=t;
+    document.getElementById("appTitleTag").textContent=tag;
+    document.getElementById("appSub").textContent=sub;
     renderGuideDetail();
   } else if(cat==="bw"){
     document.getElementById("appTitle").textContent="WOD";
@@ -1648,6 +1659,10 @@ function setCategory(cat){
   }
 }
 document.getElementById("catHome").onclick=()=>setCategory("home");
+/* le card cliccabili rispondono anche a Invio e Spazio */
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && e.target.matches('[role="button"]')){ e.preventDefault(); e.target.click(); }
+});
 
 /* ---- Navigazione indietro + gesture swipe dal bordo (mobile) ---- */
 function goBack(){
@@ -2128,9 +2143,7 @@ function renderPctTab(){
 }
 function renderGuideDetail(){
   const wrap=document.getElementById("guideContent"); if(!wrap) return;
-  const titles={scaling:"Scaling & Sostituzioni", rpe:"Guide RPE", pct:"% del Massimale"};
-  let h=`<div class="guide-sheet-head">${titles[guideView]||"Guide & Riferimento"}</div>`;
-  h += guideView==="rpe" ? renderRpeTab() : guideView==="pct" ? renderPctTab() : renderScalingTab();
+  const h = guideView==="rpe" ? renderRpeTab() : guideView==="pct" ? renderPctTab() : renderScalingTab();
   wrap.innerHTML=h;
 }
 function renderScalingTab(){
@@ -2511,19 +2524,13 @@ const upperWarmVideos = {
 };
 
 let currentUpperDay = "u-w1-s1";
-const upperSessionCls = ["strength","emom","strength"];
 
 function upperWeekOf(id){ const m=id.match(/^u-w(\d+)-s(\d+)$/); return m?parseInt(m[1]):1; }
 
 function renderUpperPlates(){
   const strip=document.getElementById("upperPlateStrip"); strip.innerHTML="";
   for(let w=1; w<=8; w++){
-    const el=document.createElement("div"); el.className="plate"; el.dataset.w="S"+w;
-    const f=upperFill(w); if(f>=1) el.classList.add("full");
-    if(upperWeekOf(currentUpperDay)===w) el.classList.add("active");
-    el.innerHTML='<span class="plate-fill" style="width:'+Math.round(f*100)+'%"></span>';
-    el.onclick=()=>selectUpperDay(`u-w${w}-s1`);
-    strip.appendChild(el);
+    strip.appendChild(plateEl(w, upperFill(w), upperWeekOf(currentUpperDay)===w, ()=>selectUpperDay(`u-w${w}-s1`)));
   }
 }
 function renderUpperWeekNav(){
@@ -2535,8 +2542,7 @@ function renderUpperWeekNav(){
   const opts=upperWeeks.map(w=>`<option value="${w.week}"${w.week===curW?" selected":""}>Settimana ${w.week}</option>`).join("");
   const chips=wk.sessions.map((s,idx)=>{
     const sn=idx+1, id=`u-w${curW}-s${sn}`;
-    const cls="chip "+upperSessionCls[idx]+(sn===curS?" selected":"");
-    return `<button type="button" class="${cls}" data-uid="${id}">S${sn}<small>seduta</small></button>`;
+    return sessChip("data-uid", id, sn, "", sn===curS, "ub|"+id);
   }).join("");
   wrap.innerHTML=`<div class="upper-nav">
       <div class="upper-week-select">
@@ -2606,14 +2612,14 @@ function vidChips(vids){
 function upperExTable(rows, sid){
   let html='<table><thead><tr><th>Esercizio</th><th>Serie x Rip</th><th>Cue</th></tr></thead><tbody>';
   rows.forEach((r,i)=>{
-    html+=`<tr><td class="ex-name">${r[0]}${vidChips(upperExerciseVids(sid,r[0]))}${weightSelect("ub",sid,i,r[0])}</td><td class="ex-sets">${r[1]}</td><td class="ex-cue">${r[2]||""}</td></tr>`;
+    html+=`<tr><td class="ex-name">${r[0]}${vidChips(upperExerciseVids(sid,r[0]))}${weightSelect("ub",sid,i,r[0])}</td><td class="ex-sets">${r[1]}</td><td class="ex-cue">${r[2]==="—"?"":(r[2]||"")}</td></tr>`;
   });
   return html+'</tbody></table>';
 }
 function upperMobTable(rows, sid){
-  let html='<table><thead><tr><th>Esercizio</th><th>Serie x Rip</th><th>Cue</th></tr></thead><tbody>';
+  let html='<table><thead><tr><th>Esercizio</th><th>Serie x Rip</th></tr></thead><tbody>';
   rows.forEach(r=>{
-    html+=`<tr><td class="ex-name">${r[0]}${vidChips(upperWarmVids(sid,r[0]))}</td><td class="ex-sets">${r[1]}</td><td class="ex-cue"></td></tr>`;
+    html+=`<tr><td class="ex-name">${r[0]}${vidChips(upperWarmVids(sid,r[0]))}</td><td class="ex-sets">${r[1]}</td></tr>`;
   });
   return html+'</tbody></table>';
 }
@@ -2646,13 +2652,15 @@ function renderUpperDayDetail(){
      ${upperExTable(s.ex, currentUpperDay)}
      ${upperExtraVideos(currentUpperDay)}
      ${completionToggle("ub", currentUpperDay, "Upper Body · S"+d.week+" · Seduta "+d.sidx)}
+     ${sessionPager(upperWeeks,"u",currentUpperDay)}
    </div>`;
   wireLogInputs(wrap);
   wireWeights(wrap);
-  wireCompletion(wrap, ()=>{ renderUpperDayDetail(); renderUpperPlates(); });
+  wirePager(wrap, selectUpperDay);
+  wireCompletion(wrap, ()=>{ renderUpperDayDetail(); renderUpperPlates(); renderUpperWeekNav(); });
 }
 function renderUpperIntro(){
-  document.getElementById("upperIntro").innerHTML = `<b>Come funziona:</b> 8 settimane, 3 sedute a settimana (50'–1h), nell'ordine che preferisci. <b>Carico:</b> tieni 1–2 rip di margine (bruciore verso la 6ª–7ª rip su 10), aumenta quando le rip calano. <b>Superset:</b> due esercizi di fila, max 30 sec tra i due, poi recupero. Tocca una settimana o una seduta per aprire l'allenamento e usa il Log per segnare i carichi.`;
+  document.getElementById("upperIntro").innerHTML = `8 settimane, 3 sedute a settimana (50'–1h), nell'ordine che preferisci. <b>Carico:</b> tieni 1–2 rip di margine (bruciore verso la 6ª–7ª rip su 10), aumenta quando le rip calano. <b>Superset:</b> due esercizi di fila, max 30 sec tra i due, poi recupero. Tocca una settimana o una seduta per aprire l'allenamento e usa il Log per segnare i carichi.`;
 }
 
 /* ============== LOWER BODY — Glutei & Gambe · 3 Cicli / 12 Settimane (O.N. Program — Ornella Nicolosi, tradotto dal francese) ============== */
@@ -2884,12 +2892,12 @@ function lowerCycleLabel(w){ return "Ciclo "+w.cycle+" · Sett. "+w.cw; }
 
 function lowerExTable(rows, cycle){
   let html='<table><thead><tr><th>Esercizio</th><th>Serie x Rip</th><th>Cue</th></tr></thead><tbody>';
-  rows.forEach(r=>{ html+=`<tr><td class="ex-name">${r[0]}${vidChips(lowerVid(r[0],cycle))}</td><td class="ex-sets">${r[1]}</td><td class="ex-cue">${r[2]===undefined?"":r[2]}</td></tr>`; });
+  rows.forEach(r=>{ html+=`<tr><td class="ex-name">${r[0]}${vidChips(lowerVid(r[0],cycle))}</td><td class="ex-sets">${r[1]}</td><td class="ex-cue">${(r[2]===undefined||r[2]==="—")?"":r[2]}</td></tr>`; });
   return html+'</tbody></table>';
 }
 function lowerMobBlock(rows, cycle){
   let body='<table><tbody>';
-  rows.forEach(r=>{ body+=`<tr><td class="ex-name">${r[0]}${vidChips(lowerVid(r[0],cycle))}</td><td class="ex-sets">${r[1]}</td><td class="ex-cue"></td></tr>`; });
+  rows.forEach(r=>{ body+=`<tr><td class="ex-name">${r[0]}${vidChips(lowerVid(r[0],cycle))}</td><td class="ex-sets">${r[1]}</td></tr>`; });
   body+='</tbody></table>';
   return `<div class="section-label"><span>Riscaldamento · Mobilità</span><div class="line"></div></div>
    <div class="addin-block">${body}</div>`;
@@ -2902,12 +2910,7 @@ function lowerActBlock(list, cycle){
 function renderLowerPlates(){
   const strip=document.getElementById("lowerPlateStrip"); if(!strip) return; strip.innerHTML="";
   for(let w=1; w<=12; w++){
-    const el=document.createElement("div"); el.className="plate moss"; el.dataset.w="S"+w;
-    const f=lowerFill(w); if(f>=1) el.classList.add("full");
-    if(lowerWeekOf(currentLowerDay)===w) el.classList.add("active");
-    el.innerHTML='<span class="plate-fill" style="width:'+Math.round(f*100)+'%"></span>';
-    el.onclick=()=>selectLowerDay(`l-w${w}-s1`);
-    strip.appendChild(el);
+    strip.appendChild(plateEl(w, lowerFill(w), lowerWeekOf(currentLowerDay)===w, ()=>selectLowerDay(`l-w${w}-s1`)));
   }
 }
 function renderLowerWeekNav(){
@@ -2919,13 +2922,12 @@ function renderLowerWeekNav(){
   let opts="", lastCycle=0;
   lowerWeeks.forEach(w=>{
     if(w.cycle!==lastCycle){ if(lastCycle) opts+='</optgroup>'; opts+=`<optgroup label="Ciclo ${w.cycle}">`; lastCycle=w.cycle; }
-    opts+=`<option value="${w.week}"${w.week===curW?" selected":""}>Sett. ${w.cw}${w.kind==="deload"?" · scarico":w.kind==="pr"?" · PR":""}</option>`;
+    opts+=`<option value="${w.week}"${w.week===curW?" selected":""}>Ciclo ${w.cycle} · Sett. ${w.cw}${w.kind==="deload"?" · scarico":w.kind==="pr"?" · PR":""}</option>`;
   });
   opts+='</optgroup>';
   const chips=wk.sessions.map((s,idx)=>{
     const sn=idx+1, id=`l-w${curW}-s${sn}`;
-    const cls="chip lower"+(sn===curS?" selected":"");
-    return `<button type="button" class="${cls}" data-lid="${id}">S${sn}<small>seduta</small></button>`;
+    return sessChip("data-lid", id, sn, "", sn===curS, "lb|"+id);
   }).join("");
   wrap.innerHTML=`<div class="upper-nav">
       <div class="upper-week-select">
@@ -2960,24 +2962,24 @@ function renderLowerDayDetail(){
      ${lowerExTable(s.ex, meta.cycle)}
      ${perExerciseLog("lb", currentLowerDay, s.ex, lowerCycleLabel(meta)+" · Seduta "+d.sidx)}
      ${completionToggle("lb", currentLowerDay, "Lower Body · "+lowerCycleLabel(meta)+" · Seduta "+d.sidx)}
+     ${sessionPager(lowerWeeks,"l",currentLowerDay)}
    </div>`;
   wireLogInputs(wrap);
-  wireCompletion(wrap, ()=>{ renderLowerDayDetail(); renderLowerPlates(); });
+  wirePager(wrap, selectLowerDay);
+  wireCompletion(wrap, ()=>{ renderLowerDayDetail(); renderLowerPlates(); renderLowerWeekNav(); });
 }
 function selectLowerDay(id){ currentLowerDay=id; renderLowerWeekNav(); renderLowerPlates(); renderLowerDayDetail();
   const d=getLowerSession(id); if(d) setLast("lower", id, "Lower Body · "+lowerCycleLabel(d.meta)+" · Seduta "+d.sidx);
 }
 function renderLowerIntro(){
   const el=document.getElementById("lowerIntro"); if(!el) return;
-  el.innerHTML = `<b>Come funziona:</b> 3 mesi su 3 cicli (4 settimane l'uno), 3 sedute a settimana nell'ordine dato (Giorno 1 → 2 → 3). <b>Carico:</b> nel ciclo 1 trova il tuo 10RM sui big lift; poi +5 kg (8RM) nel ciclo 2 e +5/10 kg (7RM) nel ciclo 3, variando di ±2,5 kg secondo la forma del giorno. <b>Tempo:</b> T301 di default (3\" in discesa, 1\" in alto). <b>Recupero:</b> min 3' sull'esercizio 1, 1–2' su 2 e 3. <b>Regola:</b> qualità sulla quantità, sempre 1–2 rip di margine, MAI a cedimento. Tocca una settimana o una seduta per aprire l'allenamento e usa il Log per segnare i carichi.`;
+  el.innerHTML = `3 mesi su 3 cicli (4 settimane l'uno), 3 sedute a settimana nell'ordine dato (Giorno 1 → 2 → 3). <b>Carico:</b> nel ciclo 1 trova il tuo 10RM sui big lift; poi +5 kg (8RM) nel ciclo 2 e +5/10 kg (7RM) nel ciclo 3, variando di ±2,5 kg secondo la forma del giorno. <b>Tempo:</b> T301 di default (3\" in discesa, 1\" in alto). <b>Recupero:</b> min 3' sull'esercizio 1, 1–2' su 2 e 3. <b>Regola:</b> qualità sulla quantità, sempre 1–2 rip di margine, MAI a cedimento. Tocca una settimana o una seduta per aprire l'allenamento e usa il Log per segnare i carichi.`;
 }
 
 /* ============== GUIDA O.N. PROGRAM (metodo — Ornella Nicolosi) ============== */
 function renderOnGuide(){
   const el=document.getElementById("onGuideContent"); if(!el) return;
-  const backLbl = {upper:"Upper Body", lower:"Lower Body", home:"Home"}[onGuideReturn] || "Home";
   el.innerHTML = `
-   <div style="margin-bottom:12px;"><button type="button" class="guide-link-btn" onclick="setCategory('${onGuideReturn}')">← Torna a ${backLbl}</button></div>
    <div class="onguide-hero">
      <h2>Guida al metodo — O.N. Program</h2>
      <p>Il metodo di Ornella Nicolosi, comune ai due programmi <b>Upper Body</b> e <b>Lower Body</b>: come impostare i carichi, il riscaldamento in salita, la progressione sui cicli, il recupero e le settimane speciali. Leggilo una volta all'inizio, poi torna qui quando serve.</p>
@@ -3084,12 +3086,7 @@ function coreBlockHtml(b){
 function renderCorePlates(){
   const strip=document.getElementById("corePlateStrip"); if(!strip) return; strip.innerHTML="";
   for(let w=1;w<=5;w++){
-    const el=document.createElement("div"); el.className="plate plum"; el.dataset.w="S"+w;
-    const f=coreFill(w); if(f>=1) el.classList.add("full");
-    if(coreWeekOf(currentCoreDay)===w) el.classList.add("active");
-    el.innerHTML='<span class="plate-fill" style="width:'+Math.round(f*100)+'%"></span>';
-    el.onclick=()=>selectCoreDay(`c-w${w}-s1`);
-    strip.appendChild(el);
+    strip.appendChild(plateEl(w, coreFill(w), coreWeekOf(currentCoreDay)===w, ()=>selectCoreDay(`c-w${w}-s1`)));
   }
 }
 function renderCoreWeekNav(){
@@ -3098,8 +3095,7 @@ function renderCoreWeekNav(){
   const wk=coreWeeks.find(w=>w.week===curW);
   const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
   let opts=coreWeeks.map(w=>`<option value="${w.week}"${w.week===curW?" selected":""}>Settimana ${w.week}</option>`).join("");
-  const chips=wk.sessions.map((s,idx)=>{ const sn=idx+1, id=`c-w${curW}-s${sn}`; const cls="chip plum"+(sn===curS?" selected":"");
-    return `<button type="button" class="${cls}" data-cid="${id}">S${sn}<small>${s.t}</small></button>`; }).join("");
+  const chips=wk.sessions.map((s,idx)=>{ const sn=idx+1, id=`c-w${curW}-s${sn}`; return sessChip("data-cid", id, sn, s.t, sn===curS, "cb|"+id); }).join("");
   wrap.innerHTML=`<div class="upper-nav"><div class="upper-week-select"><select id="coreWeekDropdown" aria-label="Scegli la settimana">${opts}</select><span class="chev" aria-hidden="true">${chev}</span></div><div class="upper-sess-chips">${chips}</div></div>`;
   document.getElementById("coreWeekDropdown").onchange=(e)=>{ const w=parseInt(e.target.value); const n=coreWeeks.find(x=>x.week===w).sessions.length; selectCoreDay(`c-w${w}-s${Math.min(curS,n)}`); };
   wrap.querySelectorAll(".upper-sess-chips .chip").forEach(ch=>{ ch.onclick=()=>selectCoreDay(ch.dataset.cid); });
@@ -3116,15 +3112,17 @@ function renderCoreDayDetail(){
      ${s.blocks.map(coreBlockHtml).join("")}
      ${wItems.length?perExerciseLog("cb", currentCoreDay, wItems, ctx):""}
      ${completionToggle("cb", currentCoreDay, ctx)}
+     ${sessionPager(coreWeeks,"c",currentCoreDay)}
    </div>`;
   if(wItems.length) wireLogInputs(wrap);
-  wireCompletion(wrap, ()=>{ renderCoreDayDetail(); renderCorePlates(); });
+  wirePager(wrap, selectCoreDay);
+  wireCompletion(wrap, ()=>{ renderCoreDayDetail(); renderCorePlates(); renderCoreWeekNav(); });
 }
 function selectCoreDay(id){ currentCoreDay=id; renderCoreWeekNav(); renderCorePlates(); renderCoreDayDetail();
   const d=getCoreSession(id); if(d) setLast("coreabs", id, "Core Abdos · Sett. "+d.week+" · Seduta "+d.sidx); }
 function renderCoreAbdosIntro(){
   const el=document.getElementById("coreAbdosIntro"); if(!el) return;
-  el.innerHTML=`<b>Come funziona:</b> 5 settimane, 3 sedute a settimana da ~15 minuti, nell'ordine dato. <b>Seduta 1</b> addome a terra, <b>Seduta 2</b> addome alla sbarra, <b>Seduta 3</b> portati/carichi. Falle prima o dopo l'allenamento del giorno (occhio alla fatica). <b>3 livelli:</b> Avanzato (il lavoro base), Intermedio (le adattazioni indicate) e Novizio (le adattazioni tra parentesi). Ogni esercizio ha il suo video. Tocca una settimana o una seduta per aprire l'allenamento.`;
+  el.innerHTML=`5 settimane, 3 sedute a settimana da ~15 minuti, nell'ordine dato. <b>Seduta 1</b> addome a terra, <b>Seduta 2</b> addome alla sbarra, <b>Seduta 3</b> portati/carichi. Falle prima o dopo l'allenamento del giorno (occhio alla fatica). <b>3 livelli:</b> Avanzato (il lavoro base), Intermedio (le adattazioni indicate) e Novizio (le adattazioni tra parentesi). Ogni esercizio ha il suo video. Tocca una settimana o una seduta per aprire l'allenamento.`;
 }
 
 
@@ -3158,9 +3156,9 @@ function perExerciseLog(program, unitId, exRows, ctxLabel){
     html+=`<div class="log-row" data-logkey="${escAttr(key)}" data-move="${escAttr(move)}" data-ctx="${escAttr(ctxLabel||"")}">
       <div class="log-ex">${r[0]}</div>
       <div class="log-fields">
-        <input class="log-w" inputmode="decimal" placeholder="peso (kg)" value="${escAttr(saved.w)}">
-        <input class="log-r" inputmode="numeric" placeholder="RPE" value="${escAttr(saved.r)}">
-        <input class="log-n" placeholder="note" value="${escAttr(saved.n)}">
+        <input class="log-w" inputmode="decimal" placeholder="peso (kg)" aria-label="Peso in kg" value="${escAttr(saved.w)}">
+        <input class="log-r" inputmode="numeric" placeholder="RPE" aria-label="RPE" value="${escAttr(saved.r)}">
+        <input class="log-n" placeholder="note" aria-label="Note" value="${escAttr(saved.n)}">
       </div>
       <div class="log-hint">${showHint?("ultima volta: "+escAttr(last.w)+" kg"+(last.ctx?(" · "+escAttr(last.ctx)):"")):""}</div>
     </div>`;
@@ -3205,7 +3203,7 @@ function weightSelect(program, unitId, i, name){
   if(!usesWeight(name)) return "";
   const key=program+"|"+unitId+"|"+i;
   const saved=(store.data.db && store.data.db[key]) ? store.data.db[key] : "";
-  const opts=`<option value="">— peso —</option>`+DB_WEIGHTS.map(w=>`<option value="${w}"${w===saved?" selected":""}>${fmtW(w)}</option>`).join("");
+  const opts=`<option value="">Peso usato</option>`+DB_WEIGHTS.map(w=>`<option value="${w}"${w===saved?" selected":""}>${fmtW(w)}</option>`).join("");
   return `<div class="ex-weight"><select data-wkey="${escAttr(key)}" aria-label="Peso usato">${opts}</select></div>`;
 }
 function wireWeights(root){
@@ -3257,7 +3255,7 @@ function renderHomeResume(){
   if(!store.available){ html+=`<div class="store-warn">I dati (log e completamento) restano solo per questa sessione: la memoria del browser non è disponibile in questo contesto. Scarica il file e aprilo nel tuo browser per salvarli in modo permanente.</div>`; }
   const last=store.data.last;
   if(last && last.cat){
-    html+=`<div class="resume-card" id="resumeBtn"><div><div class="rk">Riprendi da dove eri</div><div class="rt">${escAttr(last.label||"Ultima seduta")}</div></div><div class="rcta">→</div></div>`;
+    html+=`<div class="resume-card" id="resumeBtn" role="button" tabindex="0"><div><div class="rk">Riprendi da dove eri</div><div class="rt">${escAttr(last.label||"Ultima seduta")}</div></div><div class="rcta">→</div></div>`;
   }
   el.innerHTML=html;
   const rb=document.getElementById("resumeBtn");
@@ -3282,7 +3280,7 @@ function stdFill(week){
 let _toastTimer=null;
 function toast(msg){
   let el=document.getElementById("toast");
-  if(!el){ el=document.createElement("div"); el.id="toast"; el.className="toast"; document.body.appendChild(el); }
+  if(!el){ el=document.createElement("div"); el.id="toast"; el.className="toast"; el.setAttribute("role","status"); document.body.appendChild(el); }
   el.textContent=msg||"Salvato ✓";
   el.classList.add("show");
   clearTimeout(_toastTimer);
@@ -3327,18 +3325,28 @@ function programPct(prefix, total){
 function renderHomeStats(){
   const n=weekActivityCount(); const streak=currentStreak();
   const tiles=document.getElementById("homeCalTiles");
-  if(tiles){ tiles.innerHTML=`
-    <div class="cal-tile"><div class="ct-num">${n}</div><div class="ct-lab">questa settimana</div></div>
-    <div class="cal-tile"><div class="ct-num">${streak}${streak>0?" 🔥":""}</div><div class="ct-lab">${streak===1?"giorno di fila":"giorni di fila"}</div></div>`; }
+  if(tiles){
+    const dates=doneDatesSet(), today=todayISO(), d=new Date();
+    d.setDate(d.getDate()-(d.getDay()+6)%7); // lunedì
+    let strip="";
+    CAL_DOW.forEach(lab=>{
+      const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      const done=dates.has(iso);
+      strip+=`<div class="wd${done?" done":""}${iso===today?" today":""}">${lab}<i>${done?"✓":d.getDate()}</i></div>`;
+      d.setDate(d.getDate()+1);
+    });
+    tiles.innerHTML=`<div class="week-strip">${strip}</div><p class="week-sum">`+
+      (n?`<b>${n}</b> ${n===1?"seduta completata":"sedute completate"} questa settimana`+(streak>1?` · <b>${streak}</b> giorni di fila`:""):"Nessuna seduta completata questa settimana")+`</p>`;
+  }
   // program progress bars on cards
   const ubPct=programPct("ub|", 24);
   const lbPct=programPct("lb|", 36);
   const stdTotal=Object.keys(workouts).length;
   const stdPct=programPct("std|w", stdTotal);
-  const set=(id,pct)=>{ const b=document.getElementById(id); if(b) b.style.width=pct+"%"; const t=document.getElementById(id+"Txt"); if(t) t.textContent=pct+"%"; };
+  const set=(id,pct,prefix,total)=>{ const b=document.getElementById(id); if(b) b.style.width=pct+"%"; const t=document.getElementById(id+"Txt"); if(t) t.textContent=Object.keys(store.data.done||{}).filter(k=>k.indexOf(prefix)===0).length+" di "+total+" sedute"; };
   const cbPct=programPct("cb|", 15);
-  set("ubProg", ubPct); set("lbProg", lbPct); set("stdProg", stdPct);
-  set("cbProg", cbPct);
+  set("ubProg", ubPct, "ub|", 24); set("lbProg", lbPct, "lb|", 36); set("stdProg", stdPct, "std|w", stdTotal);
+  set("cbProg", cbPct, "cb|", 15);
 }
 function downloadBackup(){
   try{
@@ -3360,9 +3368,9 @@ function importBackup(file){
 function refreshAll(){
   try{ renderHomeResume(); }catch(e){}
   try{ renderHomeStats(); }catch(e){}
-  try{ renderUpperPlates(); renderUpperDayDetail(); }catch(e){}
-  try{ renderLowerPlates(); renderLowerDayDetail(); }catch(e){}
-  try{ renderCorePlates(); renderCoreDayDetail(); }catch(e){}
+  try{ renderUpperPlates(); renderUpperWeekNav(); renderUpperDayDetail(); }catch(e){}
+  try{ renderLowerPlates(); renderLowerWeekNav(); renderLowerDayDetail(); }catch(e){}
+  try{ renderCorePlates(); renderCoreWeekNav(); renderCoreDayDetail(); }catch(e){}
   try{ renderPlates(); renderDayDetail(); }catch(e){}
   try{ renderCoreDetail(); }catch(e){}
   try{ if(typeof renderCalendar==="function") renderCalendar(); }catch(e){}
@@ -3397,11 +3405,11 @@ function renderCalendar(){
     const iso=calYear+"-"+String(calMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
     const has=map[iso] && map[iso].length;
     const cls="cal-cell"+(has?" has":"")+(iso===calSelected?" sel":"")+(iso===todayISO()?" today":"");
-    html+=`<div class="${cls}" data-date="${iso}"><span>${day}</span>${has?'<i class="cal-dot"></i>':""}</div>`;
+    html+=`<button type="button" class="${cls}" data-date="${iso}" aria-label="${day} ${CAL_MONTHS[calMonth]}${has?", "+has+" attività":""}"${iso===calSelected?' aria-current="date"':""}><span>${day}</span>${has?'<i class="cal-dot"></i>':""}</button>`;
   }
   grid.innerHTML=html;
   grid.querySelectorAll(".cal-cell[data-date]").forEach(c=>{
-    c.onclick=()=>{ calSelected=c.getAttribute("data-date"); renderCalendar(); };
+    c.onclick=()=>{ calSelected=c.getAttribute("data-date"); renderCalendar(); grid.querySelector(".cal-cell.sel")?.focus(); };
   });
   renderCalDayList();
 }
